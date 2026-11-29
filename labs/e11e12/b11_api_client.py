@@ -5,14 +5,18 @@ import json
 import time
 from pathlib import Path
 from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+from urllib.parse import urlsplit
+from urllib.request import ProxyHandler, Request, build_opener, urlopen
 
 
 def exchange(url, body=None):
     req = Request(url, data=None if body is None else json.dumps(body).encode(),
                   headers={'Content-Type': 'application/json'})
+    # An SSH loopback endpoint must not be sent to the user's internet proxy.
+    open_url = build_opener(ProxyHandler({})).open if urlsplit(url).hostname in (
+        '127.0.0.1', 'localhost', '::1') else urlopen
     try:
-        response = urlopen(req, timeout=20)
+        response = open_url(req, timeout=20)
     except HTTPError as e:
         response = e
     with response:
@@ -47,6 +51,7 @@ def verify(base, request, key, out):
     if last != 'SUCCEEDED':
         raise ValueError(state)
     result = call(route + '/artifacts', 200)
+    assert result['schema_version'] == 'e11e12-1'
     assert [r['name'] for r in result['stages']] == ['draft','full-check','incremental-check','repair','recheck']
     assert (jid, state['trace_id'], request['target']) == (result['job_id'], result['trace_id'], result['target_commit'])
     stages = {}
@@ -57,6 +62,7 @@ def verify(base, request, key, out):
         assert code == 200 and hashlib.sha256(raw).hexdigest() == reference['sha256'] == headers['X-Content-SHA256']
         assert len(raw) == reference['bytes']
         envelope = json.loads(raw)
+        assert envelope['schema_version'] == 'e11e12-1'
         commit = request['base'] if name == 'full-check' else request['target']
         assert (envelope['job_id'], envelope['trace_id'], envelope['kind'], envelope['commit'], envelope['status']) == (
             jid, state['trace_id'], name, commit, 'SUCCEEDED')
