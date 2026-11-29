@@ -90,4 +90,50 @@ class StudentE9B(unittest.TestCase):
             self.assertEqual(plan[0]['style'],'mixed')
             self.assertFalse(any(x['type']=='MISSING' for x in scan(p)['findings']))
 
+
+class StudentE10B(unittest.TestCase):
+    def test_build_failure_keeps_original_makefile(self):
+        from lab import validate
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            p=root/'sample'
+            fixture(p)
+            diff,plan=patch(p,scan(p))
+            candidate=root/'candidate.patch'
+            candidate.write_text(diff)
+            before=(p/'Makefile').read_bytes()
+            (p/'main.c').write_text('this is invalid C;\n')
+            result=validate(p,candidate,root/'validation')
+            self.assertTrue(result['checks']['patch_applies'])
+            self.assertFalse(result['checks'].get('build',False))
+            self.assertIn('COMMAND_FAILED',result['error'])
+            self.assertFalse(result['accepted'])
+            self.assertTrue(result['rollback'])
+            self.assertTrue(result['source_unchanged'])
+            self.assertEqual((p/'Makefile').read_bytes(),before)
+
+class StudentE10BExtra(unittest.TestCase):
+    def test_buildable_candidate_with_remaining_md_is_rejected(self):
+        from lab import validate
+        import difflib
+        with tempfile.TemporaryDirectory() as directory:
+            root=Path(directory)
+            p=root/'sample'
+            fixture(p)
+            (p/'Makefile').write_text((p/'Makefile').read_text().replace('main.o: main.c unused.h','main.o: main.c'))
+            base=(p/'Makefile').read_text()
+            changed=base.replace('main.o: main.c\n','main.o: main.c\n# student note: declaration still incomplete\n')
+            candidate=root/'candidate.patch'
+            candidate.write_text(''.join(difflib.unified_diff(base.splitlines(True),changed.splitlines(True),fromfile='a/Makefile',tofile='b/Makefile')))
+            before=(p/'Makefile').read_bytes()
+            result=validate(p,candidate,root/'validation')
+            self.assertTrue(result['checks']['patch_applies'])
+            self.assertTrue(result['checks']['build'])
+            self.assertTrue(result['checks']['test'])
+            self.assertFalse(result['checks']['header_change'])
+            self.assertFalse(result['checks']['no_missing'])
+            self.assertFalse(result['accepted'])
+            self.assertTrue(result['rollback'])
+            self.assertTrue(result['source_unchanged'])
+            self.assertEqual((p/'Makefile').read_bytes(),before)
 if __name__=='__main__':unittest.main()
