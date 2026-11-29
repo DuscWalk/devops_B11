@@ -27,6 +27,7 @@ def verify(base, request, key, out):
             raise ValueError((code, raw[:400]))
         return json.loads(raw)
     body = {'idempotency_key':key, 'input':request}
+    (out / 'request.json').write_text(json.dumps(body, indent=2)+'\n')
     first = call('/v1/jobs', 202, body)
     jid = first['job_id']
     assert call('/v1/jobs', 202, body)['job_id'] == jid
@@ -48,13 +49,32 @@ def verify(base, request, key, out):
     result = call(route + '/artifacts', 200)
     assert [r['name'] for r in result['stages']] == ['draft','full-check','incremental-check','repair','recheck']
     assert (jid, state['trace_id'], request['target']) == (result['job_id'], result['trace_id'], result['target_commit'])
+    stages = {}
+    for entry in result['stages']:
+        name, reference = entry['name'], entry['artifact']
+        assert reference['uri'] == f'artifact://{jid}/{name}.json'
+        code, headers, raw = exchange(base + route + '/files/' + name + '.json')
+        assert code == 200 and hashlib.sha256(raw).hexdigest() == reference['sha256'] == headers['X-Content-SHA256']
+        assert len(raw) == reference['bytes']
+        envelope = json.loads(raw)
+        commit = request['base'] if name == 'full-check' else request['target']
+        assert (envelope['job_id'], envelope['trace_id'], envelope['kind'], envelope['commit'], envelope['status']) == (
+            jid, state['trace_id'], name, commit, 'SUCCEEDED')
+        (out / (name + '.json')).write_bytes(raw)
+        stages[name] = envelope
+    incremental = next(entry['artifact'] for entry in result['stages'] if entry['name'] == 'incremental-check')
+    assert stages['repair']['data']['input_report'] == incremental
+    assert stages['recheck']['data']['validation']['accepted']
+    assert not any(f['type'] == 'MISSING' for f in stages['recheck']['data']['findings'])
     ref, = (r for r in result['artifacts'] if r['uri'] == f'artifact://{jid}/candidate.patch')
     code, headers, patch = exchange(base + route + '/files/candidate.patch')
     digest = hashlib.sha256(patch).hexdigest()
     assert code == 200 and digest == ref['sha256'] == headers['X-Content-SHA256'] and len(patch) == ref['bytes']
     (out / 'candidate.patch').write_bytes(patch)
     for name, data in [('request',body),('result',result),('receipt',{'job_id':jid,'trace_id':state['trace_id'],
-                          'target':request['target'],'duplicate_job':jid,'conflict':conflict,'download':ref})]:
+                          'target':request['target'],'duplicate_job':jid,'conflict':conflict,'download':ref,
+                          'stage_hashes_verified': True, 'same_round_repair_input': incremental,
+                          'final_missing_count': 0})]:
         (out / (name+'.json')).write_text(json.dumps(data, indent=2)+'\n')
 
 
