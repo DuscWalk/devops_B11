@@ -1,0 +1,5 @@
+FROM python:3.13-slim
+WORKDIR /work
+COPY . .
+RUN make fzy
+CMD ["sh", "-c", "printf 'alpha\nbeta\n' | ./fzy -e alp"]

@@ -30,6 +30,15 @@ jobs:
           trap 'kill "$server" 2>/dev/null || true' EXIT
           curl --retry 12 --retry-connrefused --retry-delay 1 -fsS http://127.0.0.1:18081/health
           python3 labs/e11e12/b11_api_client.py --base http://127.0.0.1:18081 --request data/integration-sample/e12.json --key b11-ci --out work/api-client
+      - name: Verify the original fzy project and upstream history
+        run: |
+          docker run --rm --network none --user "$(id -u):$(id -g)" -e HOME=/tmp \
+            -e PYTHONPATH=/course/labs/e11e12:/course/labs/e8e10:/app \
+            -v "$PWD:/course" -w /course course-e11e12:999999999 python3 labs/e11e12/prepare_fzy.py
+          for mode in e11-a e11-b e12; do
+            python3 run_e11e12.py run --request "data/fzy-real/$mode.json" --out "work/fzy-$mode"
+          done
+          python3 labs/e11e12/draft_review.py work/fzy-e12 --out work/fzy-draft-review.json
       - uses: actions/upload-artifact@v7.0.2
         if: always()
         with:

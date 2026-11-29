@@ -1,0 +1,106 @@
+{
+  "source_commit": "49ecb0c15f9b53b87db160039ac48ee36ddf228e",
+  "image_id": "sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54",
+  "tests_log_tail": [
+    "----------------------------------------------------------------------",
+    "Ran 19 tests in 11.271s",
+    "",
+    "OK"
+  ],
+  "inventory": {
+    "source_type": "existing-upstream-project",
+    "repository_url": "https://github.com/jhawthorn/fzy",
+    "prior_group_use": "draft/PROJECT.md; draft/e3-fzy/README.md (E2/E3, 2026-09/10)",
+    "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+    "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+    "upstream_change": " src/config.def.h                   |  1 +\n src/options.c                      |  8 +++++++-\n src/options.h                      |  1 +\n src/tty_interface.c                | 15 +++++++++++----\n test/acceptance/acceptance_test.rb | 11 +++++++++++\n 5 files changed, 31 insertions(+), 5 deletions(-)\n",
+    "base_metadata": "commit 04c342cd0bbff6f9a790ba1f3abc79517bbec096\nMerge: 25ebdd4 475003f\nAuthor:     John Hawthorn <john@hawthorn.email>\nAuthorDate: Fri Dec 27 23:01:53 2019 -0800\nCommit:     GitHub <noreply@github.com>\nCommitDate: Fri Dec 27 23:01:53 2019 -0800\n\n    Merge pull request #125 from gpanders/ctrl-g-exit\n    \n    Cancel with Ctrl-G\n",
+    "target_metadata": "commit 28195b3a709995354b6c33cec9bb7c9f81532eb6\nMerge: 04c342c 8505df5\nAuthor:     John Hawthorn <john@hawthorn.email>\nAuthorDate: Fri Dec 27 23:18:16 2019 -0800\nCommit:     John Hawthorn <john@hawthorn.email>\nCommitDate: Fri Dec 27 23:18:16 2019 -0800\n\n    Merge branch 'show-info'\n",
+    "bundle_sha256": "a8b482cd5da8753e0ba34df8d1f075622d5d8947f6a9450b8c98e5c9abde5dda",
+    "fixed_md_source": "GCC -MM observation of unchanged upstream source, fixed input for E11-B only",
+    "draft_adaptation": "Dockerfile.broken overlay only in isolated draft-input; upstream history unchanged",
+    "expected_missing_edges": 17,
+    "course_generated": false,
+    "tracked_source_status": ""
+  },
+  "runs": [
+    {
+      "job_id": "job-26c0ee268ae640b18f9f617975551697",
+      "trace_id": "trace-302d1ba651024018b80f3c93bd483e8e",
+      "status": "SUCCEEDED",
+      "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+      "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+      "project_profile": "fzy",
+      "mode": "e11-a",
+      "stages": [
+        "full-check",
+        "incremental-check"
+      ]
+    },
+    {
+      "job_id": "job-0c65174ab52d42e1889c9b821f49a9da",
+      "trace_id": "trace-01aa6922c4664a0385be3a28c0cb7aac",
+      "status": "SUCCEEDED",
+      "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+      "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+      "project_profile": "fzy",
+      "mode": "e11-b",
+      "stages": [
+        "draft",
+        "fixed-md",
+        "repair",
+        "recheck"
+      ],
+      "first_failure": "MISSING_MAKE",
+      "image_id": "sha256:045cc10b3303237b537d84d0a17e82ff37bd618c6d2f2e247f7151e973ba7aa9",
+      "output": "alpha\n",
+      "validation": {
+        "accepted": true,
+        "checks": {
+          "patch_applies": true,
+          "build": true,
+          "test": true,
+          "header_change": true,
+          "no_missing": true
+        },
+        "error": null,
+        "source_unchanged": false,
+        "rollback": false
+      },
+      "final_missing_count": 0
+    },
+    {
+      "job_id": "job-acf5e727f1e74609b2724ce76446731b",
+      "trace_id": "trace-3a990d1cd3774c7d9da00c43c76b179f",
+      "status": "SUCCEEDED",
+      "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+      "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+      "project_profile": "fzy",
+      "mode": "e12",
+      "stages": [
+        "draft",
+        "full-check",
+        "incremental-check",
+        "repair",
+        "recheck"
+      ],
+      "first_failure": "MISSING_MAKE",
+      "image_id": "sha256:76cdf3106be6a7363c575e58d8b58a3a1c0ced7740d3de6583ebc0b1d4c57fe1",
+      "output": "alpha\n",
+      "validation": {
+        "accepted": true,
+        "checks": {
+          "patch_applies": true,
+          "build": true,
+          "test": true,
+          "header_change": true,
+          "no_missing": true
+        },
+        "error": null,
+        "source_unchanged": false,
+        "rollback": false
+      },
+      "final_missing_count": 0
+    }
+  ]
+}
