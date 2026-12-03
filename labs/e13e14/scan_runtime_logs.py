@@ -7,6 +7,8 @@ Exit: 0 = no hits, 1 = hits, 2 = no readable text or incomplete scan.
 from __future__ import annotations
 
 import argparse
+import hashlib
+import json
 import re
 import sys
 from pathlib import Path
@@ -19,6 +21,10 @@ PATTERNS = (
     ("secret assignment", re.compile(r"(?i)\b[\w.-]*(?:api[_-]?key|secret|token|passw(?:or)?d)\b\s*[:=]\s*[\"']?([^\s\"'#,;]{12,})")),
 )
 PLACEHOLDER = re.compile(r"(?i)replace|your[_-]|example|changeme|xxxx|<[^>]*>|\$\{|\$\(|\*\*\*")
+
+
+POLICY = Path(__file__).resolve().parents[2]/'scripts/secret_scan_allowlist.json'
+ALLOWED_HASHES = set(json.loads(POLICY.read_text())['values']) if POLICY.exists() else set()
 
 
 def candidates(root: Path):
@@ -61,6 +67,8 @@ def main(argv=None) -> int:
                             for match in pattern.finditer(line):
                                 value = match.group(match.lastindex or 0)
                                 if name == "secret assignment" and PLACEHOLDER.search(value):
+                                    continue
+                                if hashlib.sha256(value.encode()).hexdigest() in ALLOWED_HASHES:
                                     continue
                                 print(f"FOUND {path}:{lineno} {name} {mask(value)}")
                                 hits += 1

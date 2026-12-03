@@ -7,6 +7,10 @@ from pathlib import Path
 import sys
 import subprocess
 import importlib.util
+import threading
+import urllib.request
+import urllib.error
+from http.server import HTTPServer
 import tempfile
 import unittest
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -44,6 +48,33 @@ class RegressionTests(unittest.TestCase):
             paths,is_git=scanner.files(folder)
             self.assertTrue(is_git);self.assertIn(path,paths)
             self.assertTrue(scanner.scan_text(path.read_text(),path.name))
+
+    def test_json_array_rejected_without_killing_http_service(self):
+        from service import Handler
+        server=HTTPServer(('127.0.0.1',0),Handler)
+        thread=threading.Thread(target=server.serve_forever,daemon=True);thread.start()
+        try:
+            url='http://127.0.0.1:'+str(server.server_port)
+            opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
+            request=urllib.request.Request(url+'/v1/run',data=b'[]',headers={'Content-Type':'application/json'})
+            with self.assertRaises(urllib.error.HTTPError) as exc:
+                opener.open(request,timeout=5)
+            self.assertEqual(exc.exception.code,422)
+            self.assertEqual(json.load(exc.exception)['error_code'],'INVALID_REQUEST')
+            with opener.open(url+'/health',timeout=5) as response:
+                self.assertEqual(response.status,200)
+        finally:
+            server.shutdown();server.server_close();thread.join()
+
+    def test_reviewed_expression_does_not_exempt_new_keys(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'runtime.log'
+            path.write_text('token = string.gsub(token, "a", "b")')
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(scan_runtime_logs.main([str(path)]),0)
+            path.write_text('token = string.gsub(token, "a", "b")\n'+'sk-'+('C5'*16))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(scan_runtime_logs.main([str(path)]),1)
 
     def test_fake_key_redacted(self):
         with tempfile.TemporaryDirectory() as d:

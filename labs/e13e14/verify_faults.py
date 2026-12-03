@@ -24,15 +24,26 @@ def post(role,payload,key):
 
 
 def processes(marker):
-    rows=[]
+    table={}
     for p in Path('/proc').iterdir():
         if not p.name.isdigit():continue
         try:
             cmd=(p/'cmdline').read_bytes().replace(b'\0',b' ').decode(errors='replace')
-            if marker in cmd:
-                rows.append({'pid':int(p.name),'starttime':(p/'stat').read_text().split()[21],'command':cmd})
+            stat=(p/'stat').read_text().rsplit(')',1)[1].split()
+            table[int(p.name)]={'pid':int(p.name),'ppid':int(stat[1]),'starttime':stat[19],'command':cmd}
         except (OSError,IndexError):pass
-    return rows
+    selected={pid for pid,row in table.items() if marker in row['command']}
+    while True:
+        expanded=selected|{pid for pid,row in table.items() if row['ppid'] in selected}
+        if expanded==selected:break
+        selected=expanded
+    return [table[pid] for pid in sorted(selected)]
+
+
+def still_exists(row):
+    try:
+        return (Path('/proc')/str(row['pid'])/'stat').read_text().rsplit(')',1)[1].split()[19]==row['starttime']
+    except (OSError,IndexError):return False
 
 
 def timeout_case(request,out):
@@ -52,13 +63,13 @@ def timeout_case(request,out):
             for row in processes(marker):observed[(row['pid'],row['starttime'])]=row
             time.sleep(0.3)
     time.sleep(2)
-    remaining=processes(marker)
+    remaining=[row for row in observed.values() if still_exists(row)]
     result=json.loads((out/'timeout/result.json').read_text())
     inner=json.loads((out/'timeout/draft-build/result.json').read_text())
     log=(out/'timeout/draft-build/iter-02/build-stderr.log').read_text()
     receipt={'case':'C4','status':result['status'],'draft_status':inner['status'],'marker':marker,
              'observed_processes':list(observed.values()),'remaining_processes':remaining,
-             'hang_layer_entered':marker in log,'http_result':result,'injected_timeout_seconds':15,
+             'hang_layer_entered':marker in log,'http_result':{k:v for k,v in result.items() if k!='artifacts'},'injected_timeout_seconds':15,
              'running_containers_after':subprocess.check_output(['docker','ps','--format','{{.ID}} {{.Names}} {{.Image}}'],text=True).splitlines()}
     save(out/'receipt.json',receipt)
     assert result['status']=='FAILED' and inner['status']=='TIMED_OUT'

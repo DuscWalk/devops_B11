@@ -8,6 +8,8 @@
 发现疑似密钥时退出码为 1。输出只显示前 4 位，避免检查本身再泄露一次。
 """
 import argparse
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -24,6 +26,10 @@ PLACEHOLDER = re.compile(r"(?i)replace|your[_-]|example|changeme|xxxx|<[^>]*>|\$
 SKIP_DIRS = {".git", "work", "__pycache__", ".venv", "node_modules"}
 
 
+POLICY = Path(__file__).with_name('secret_scan_allowlist.json')
+ALLOWED_HASHES = set(json.loads(POLICY.read_text())['values']) if POLICY.exists() else set()
+
+
 def mask(s):
     return s[:4] + "***" if len(s) > 4 else "***"
 
@@ -35,6 +41,8 @@ def scan_text(text, where):
             for m in pat.finditer(line):
                 value = m.group(m.lastindex or 0)
                 if name == "密钥赋值" and PLACEHOLDER.search(value):
+                    continue
+                if hashlib.sha256(value.encode()).hexdigest() in ALLOWED_HASHES:
                     continue
                 hits.append(f"{where}:{n}  {name}  {mask(value)}")
     return hits

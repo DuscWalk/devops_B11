@@ -130,7 +130,10 @@ class Handler(BaseHTTPRequestHandler):
             length=int(self.headers.get('Content-Length','0'))
             if not 1 <= length <= 100000:
                 raise pipeline.Failure('INVALID_REQUEST','Invalid request size')
-            data=json.loads(self.rfile.read(length))
+            loaded=json.loads(self.rfile.read(length))
+            if not isinstance(loaded,dict):
+                raise pipeline.Failure('INVALID_REQUEST','Expected JSON object')
+            data=loaded
             key=self.headers.get('Idempotency-Key')
             if key:
                 request_hash=hashlib.sha256(json.dumps(data,sort_keys=True,separators=(',',':')).encode()).hexdigest()
