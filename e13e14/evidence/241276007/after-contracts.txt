@@ -1,0 +1,12 @@
+test_changed_inner_artifact_is_rejected (test_handoff.HandoffTests.test_changed_inner_artifact_is_rejected) ... ok
+test_live_a_report_becomes_b_input_with_provenance (test_handoff.HandoffTests.test_live_a_report_becomes_b_input_with_provenance) ... ok
+test_other_target_is_rejected (test_handoff.HandoffTests.test_other_target_is_rejected) ... ok
+test_empty_second_scan_root_is_incomplete (test_regressions.RegressionTests.test_empty_second_scan_root_is_incomplete) ... ok
+test_fake_key_redacted (test_regressions.RegressionTests.test_fake_key_redacted) ... ok
+test_fixed_report_changed_bytes_rejected (test_regressions.RegressionTests.test_fixed_report_changed_bytes_rejected) ... ok
+test_tracked_unicode_filename_is_scanned (test_regressions.RegressionTests.test_tracked_unicode_filename_is_scanned) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.022s
+
+OK

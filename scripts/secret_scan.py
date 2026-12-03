@@ -46,9 +46,9 @@ def git(root, *args):
 
 
 def files(root):
-    p = git(root, "ls-files")
+    p = git(root, "ls-files", "-z")
     if p.returncode == 0:
-        return [root / f for f in p.stdout.splitlines()], True
+        return [root / f for f in p.stdout.split("\0") if f], True
     out = []
     for dirpath, dirnames, filenames in os.walk(root):
         dirnames[:] = [d for d in dirnames if d not in SKIP_DIRS]

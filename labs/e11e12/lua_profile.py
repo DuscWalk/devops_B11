@@ -59,7 +59,7 @@ def prepare_draft(project, out):
     return dest
 
 
-def validate(project, patchfile, evidence):
+def _validate(project, patchfile, evidence):
     evidence.mkdir(parents=True, exist_ok=False)
     box = evidence/'sandbox'
     shutil.copytree(project, box)
@@ -101,3 +101,17 @@ def validate(project, patchfile, evidence):
     result = {'accepted':accepted,'checks':checks,'stamp_probe':observations,'source_unchanged':not accepted}
     save(evidence/'validation.json', result)
     return result
+
+
+def validate(project, patchfile, evidence):
+    before = (project/'makefile').read_bytes()
+    try:
+        return _validate(project, patchfile, evidence)
+    except (ValueError, OSError, subprocess.SubprocessError) as exc:
+        (project/'makefile').write_bytes(before)
+        evidence.mkdir(parents=True, exist_ok=True)
+        result = {'accepted': False, 'source_unchanged': True,
+                  'error': type(exc).__name__, 'reason': 'Sandbox patch/build validation failed',
+                  'makefile_sha256': hashlib.sha256(before).hexdigest()}
+        save(evidence/'validation.json', result)
+        return result
