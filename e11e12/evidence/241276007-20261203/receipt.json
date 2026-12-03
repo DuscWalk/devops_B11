@@ -1,0 +1,21 @@
+{
+  "job_id": "job-47053564b0e747a390f10dabe8df254b",
+  "trace_id": "trace-4a3174e30ad243428133bad870428c16",
+  "target": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "duplicate_job": "job-47053564b0e747a390f10dabe8df254b",
+  "conflict": {
+    "error": "IDEMPOTENCY_CONFLICT"
+  },
+  "download": {
+    "uri": "artifact://job-47053564b0e747a390f10dabe8df254b/candidate.patch",
+    "sha256": "fbc71d9f5698249a1ce037b3027d6f3ecb720b5dd903672cd3d94949ddbe41c8",
+    "bytes": 558
+  },
+  "stage_hashes_verified": true,
+  "same_round_repair_input": {
+    "uri": "artifact://job-47053564b0e747a390f10dabe8df254b/incremental-check.json",
+    "sha256": "8f60e60ef21657a8465d325225d0c003e7e6ef560dc2a3ee09bcc950bb481d1d",
+    "bytes": 68077
+  },
+  "final_missing_count": 0
+}

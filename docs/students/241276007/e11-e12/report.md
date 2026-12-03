@@ -5,7 +5,7 @@
 
 ## 运行版本
 
-学院 2 GB 服务器，普通用户 duscwalk。服务端受测源码 `49ecb0c15f9b53b87db160039ac48ee36ddf228e`；镜像 `course-e11e12:241276007`，ID `sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54`。后续提交包含报告、组员报告来源更正和 HTTP 客户端校验；不把后来的归档 SHA 写成原运行版本。服务器当次 19 项测试通过，后续增加代理回归测试并由最终 CI 验证。
+2 GB 华为云实验服务器，普通用户 duscwalk。服务端受测源码 `49ecb0c15f9b53b87db160039ac48ee36ddf228e`；镜像 `course-e11e12:241276007`，ID `sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54`。后续提交包含报告、组员报告来源更正和 HTTP 客户端校验；不把后来的归档 SHA 写成原运行版本。服务器当次 19 项测试通过，后续增加代理回归测试并由最终 CI 验证。
 
 ## E11 轨道集成
 
@@ -17,7 +17,7 @@
 
 fzy 请求为 `e11e12/handoff/e12-fzy.json`。五阶段 draft/full-check/incremental-check/repair/recheck 全部成功；repair 输入来自本轮 incremental-check 的 URI/SHA256，而非固定 MD 文件。重检仍允许 RD，MD 必须为 0。
 
-本机通过 SSH 转发访问学院服务器：job_id `job-ca78f44e7830402fb2b2a6bf4b5fdb9d`，trace_id `trace-0bd6da2058bc446b9b6a2f98c134b37a`。重复键返回同一任务，改 target 复用键返回 409。客户端下载五份阶段报告，逐个核对 job/trace/commit、长度和摘要；补丁 514 字节，SHA256 `175143d88ed6d0c4ee8f573a9ebc064c69971fd748b2ddad00372f9590b61e52`。当次客户端文件 SHA256 `073393710af2407244e87c033e98ccf3d3a958c46d183d9cdcc9e2c1a7163e16`。
+本机通过 SSH 转发访问华为云实验服务器：job_id `job-ca78f44e7830402fb2b2a6bf4b5fdb9d`，trace_id `trace-0bd6da2058bc446b9b6a2f98c134b37a`。重复键返回同一任务，改 target 复用键返回 409。客户端下载五份阶段报告，逐个核对 job/trace/commit、长度和摘要；补丁 514 字节，SHA256 `175143d88ed6d0c4ee8f573a9ebc064c69971fd748b2ddad00372f9590b61e52`。当次客户端文件 SHA256 `073393710af2407244e87c033e98ccf3d3a958c46d183d9cdcc9e2c1a7163e16`。
 
 这是 B11 的分机自测；A11 本人的调用收据仍待返回，交接见 `docs/e11-e12/A11联调交接.md`。
 
