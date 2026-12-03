@@ -30,6 +30,10 @@ class Store:
             if field in request:
                 path=Path(request[field]).resolve()
                 if not path.is_relative_to((ROOT/'data').resolve()):raise ValueError(field+' must be under /course/data')
+        if request.get('external_report'):
+            ref=request['external_report']
+            if not isinstance(ref,dict) or not isinstance(ref.get('path'),str) or not Path(ref['path']).resolve().is_relative_to((ROOT/'data/imported-reports').resolve()):
+                raise ValueError('external_report must use an uploaded report path')
         if not all(request.get(k) for k in ('repo','base','target')):raise ValueError('repo/base/target required')
         digest=hashlib.sha256(json.dumps(request,sort_keys=True).encode()).hexdigest()
         with self.lock:
@@ -56,6 +60,15 @@ def serve(host='127.0.0.1',port=8080):
         def reply(self,code,obj):
             data=json.dumps(obj,ensure_ascii=False).encode();self.send_response(code);self.send_header('Content-Type','application/json; charset=utf-8');self.end_headers();self.wfile.write(data)
         def do_POST(self):
+            if self.path=='/v1/reports':
+                try:
+                    from external_report import receive
+                    size=int(self.headers.get('Content-Length','0'))
+                    if not 0<size<=4194304:raise ValueError('Report size must be 1..4194304')
+                    body=json.loads(self.rfile.read(size))
+                    return self.reply(201,receive(body,ROOT/'data/imported-reports'))
+                except (ValueError,KeyError,TypeError) as ex:
+                    return self.reply(400,{'error':getattr(ex,'code',str(ex))})
             if self.path!='/v1/jobs':return self.reply(404,{'error':'NOT_FOUND'})
             try:
                 size=int(self.headers.get('Content-Length','0'))

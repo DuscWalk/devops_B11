@@ -23,13 +23,20 @@ def exchange(url, body=None):
         return response.status, response.headers, response.read()
 
 
-def verify(base, request, key, out):
+def verify(base, request, key, out, producer_report=None):
     out.mkdir(parents=True, exist_ok=False)
     def call(path, status, body=None):
         code, _, raw = exchange(base + path, body)
         if code != status:
             raise ValueError((code, raw[:400]))
         return json.loads(raw)
+    if producer_report is not None:
+        raw=producer_report.read_bytes()
+        uploaded=call('/v1/reports',201,{'report_json':raw.decode('utf-8'),'sha256':hashlib.sha256(raw).hexdigest()})
+        assert uploaded['sha256']==hashlib.sha256(raw).hexdigest()
+        request={**request,'external_report':{'path':uploaded['path'],'sha256':uploaded['sha256']}}
+        (out/'producer-report.json').write_bytes(raw)
+        (out/'upload-receipt.json').write_text(json.dumps(uploaded,indent=2)+'\n')
     body = {'idempotency_key':key, 'input':request}
     (out / 'request.json').write_text(json.dumps(body, indent=2)+'\n')
     first = call('/v1/jobs', 202, body)
@@ -68,6 +75,10 @@ def verify(base, request, key, out):
             jid, state['trace_id'], name, commit, 'SUCCEEDED')
         (out / (name + '.json')).write_bytes(raw)
         stages[name] = envelope
+    image_id=stages['draft']['data']['attempts'][-1]['image_id']
+    assert result['execution_image_id']==image_id
+    for name in ('full-check','incremental-check','repair','recheck'):
+        assert stages[name]['execution_image_id']==image_id
     incremental = next(entry['artifact'] for entry in result['stages'] if entry['name'] == 'incremental-check')
     assert stages['repair']['data']['input_report'] == incremental
     assert stages['recheck']['data']['validation']['accepted']
@@ -80,7 +91,7 @@ def verify(base, request, key, out):
     for name, data in [('request',body),('result',result),('receipt',{'job_id':jid,'trace_id':state['trace_id'],
                           'target':request['target'],'duplicate_job':jid,'conflict':conflict,'download':ref,
                           'stage_hashes_verified': True, 'same_round_repair_input': incremental,
-                          'final_missing_count': 0})]:
+                          'final_missing_count': 0, 'execution_image_id':image_id})]:
         (out / (name+'.json')).write_text(json.dumps(data, indent=2)+'\n')
 
 
@@ -89,6 +100,7 @@ if __name__ == '__main__':
     parser.add_argument('--base', required=True)
     parser.add_argument('--request', type=Path, required=True)
     parser.add_argument('--key', required=True)
+    parser.add_argument('--producer-report',type=Path,help='Original incremental-check JSON from the other producer')
     parser.add_argument('--out', type=Path, required=True)
     args = parser.parse_args()
-    verify(args.base.rstrip('/'), json.loads(args.request.read_text()), args.key, args.out)
+    verify(args.base.rstrip('/'), json.loads(args.request.read_text()), args.key, args.out,args.producer_report)
