@@ -6,3 +6,9 @@
 采用：保留上游原历史，加入 fzy profile；GNU Make 数据库解析声明，GCC 局部依赖和 strace 图对照；只追加显式 prerequisites，保留 recipe。真实源码修改与 DRAFT 环境覆盖分别记录。
 输入输出：新增可选 profile=fzy；默认教学请求兼容。客户端新增五阶段身份及摘要核验，receipt 附 same_round_repair_input 和 final_missing_count。
 测试：真实项目正例、残余 MD 拒绝、旧提交/路径拒绝、缓存失效、HTTP/SSH 实跑及代理回归。A11 参与以其本人收据为准，B11 自测单独记录。
+
+## 2026-12-03：DRAFT 环境和独立生产者
+
+直接按 DRAFT 返回的不可变镜像 ID 创建后续容器，不派生替代镜像。候选安装 git/strace；编排器挂载代码与工作目录，子容器不挂 Docker socket、无网络；从 docker inspect 核对实际 Image 并按阶段记录。保留教学 E11-A 单模式。
+
+新增独立报告上传接口，原字节和生产者任务来源均保留；消费者核对提交、摘要与本轮检测结果。报告的组别不能仅由上传内容推定，实际执行归属另记。联合完成状态以课程 E11–E12 整份验收为准。

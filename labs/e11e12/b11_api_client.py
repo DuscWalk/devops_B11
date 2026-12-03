@@ -79,6 +79,23 @@ def verify(base, request, key, out, producer_report=None):
     assert result['execution_image_id']==image_id
     for name in ('full-check','incremental-check','repair','recheck'):
         assert stages[name]['execution_image_id']==image_id
+    for filename in ('image-runtime.json','runtime-tools.json'):
+        ref, = (r for r in result['artifacts'] if r['uri']==f'artifact://{jid}/{filename}')
+        code, headers, raw = exchange(base + route + '/files/' + filename)
+        assert code==200 and hashlib.sha256(raw).hexdigest()==ref['sha256']==headers['X-Content-SHA256']
+        runtime=json.loads(raw)
+        assert runtime['image_id']==image_id
+        if filename=='image-runtime.json':
+            assert runtime['actual_image_id']==image_id and runtime['exit_code']==0
+        (out/filename).write_bytes(raw)
+    if producer_report is not None:
+        origin=stages['incremental-check']['data']['external_origin']
+        assert origin['sha256']==uploaded['sha256']
+        assert origin['producer_job_id']==uploaded['producer_job_id']
+        assert origin['producer_trace_id']==uploaded['producer_trace_id']
+        code, _, raw=exchange(base+route+'/files/external-report.json')
+        assert code==200 and hashlib.sha256(raw).hexdigest()==uploaded['sha256']
+        (out/'consumed-producer-report.json').write_bytes(raw)
     incremental = next(entry['artifact'] for entry in result['stages'] if entry['name'] == 'incremental-check')
     assert stages['repair']['data']['input_report'] == incremental
     assert stages['recheck']['data']['validation']['accepted']

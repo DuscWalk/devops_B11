@@ -7,13 +7,15 @@ B11 已在 2 GB 华为云实验服务器上跑通你们的 Lua 5.4.6 项目。C0
 1. 第一个终端建立隧道并保持打开（最后一个参数换成本机已有授权的 SSH 别名）。
 
 ```bash
-ssh -N -o ExitOnForwardFailure=yes -L 18084:127.0.0.1:8084 <B11服务器SSH别名>
+ssh -N -o ExitOnForwardFailure=yes -L 18085:127.0.0.1:8085 <B11服务器SSH别名>
 ```
 
-2. 第二个终端进入解压目录，用 Python 3 运行下面一行，把 `学号` 换成本人学号。Windows 可把 `python3` 改为 `python`。重试时使用新的编号和输出目录。
+2. 将 A11 本人运行产生的 `incremental-check.json` 放到解压目录的 `A11-incremental-check.json`。报告应为 e11e12-1，目标为上述 C1，包含原任务号、trace、data.commit 和 findings。修复消费者会核对摘要与本轮结果，原报告随证据归档。
+
+3. 第二个终端进入解压目录，用 Python 3 运行下面一行，把 `学号` 换成本人学号。Windows 可把 `python3` 改为 `python`。重试时使用新的编号和输出目录。
 
 ```bash
-python3 labs/e11e12/b11_api_client.py --base http://127.0.0.1:18084 --request e11e12/handoff/e12-lua.json --key a11-学号-lua-01 --out A11-lua-01
+python3 labs/e11e12/b11_api_client.py --base http://127.0.0.1:18085 --request e11e12/handoff/e12-lua.json --key a11-学号-lua-01 --out A11-lua-01 --producer-report A11-incremental-check.json
 ```
 
 程序退出码应为 0。它会下载五份阶段报告和补丁，验证同键重复提交、409 冲突、同轮输入摘要和最终 MD 为 0。下载补丁应有 558 字节，SHA256 为 `fbc71d9f5698249a1ce037b3027d6f3ecb720b5dd903672cd3d94949ddbe41c8`。
