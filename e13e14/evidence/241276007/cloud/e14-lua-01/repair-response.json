@@ -1,0 +1,33 @@
+{
+  "status": "SUCCEEDED",
+  "role": "mdfixer",
+  "job_id": "job-7dfd05f58b9c4b3195ec96a9e7c45291",
+  "trace_id": "trace-2bd211b2479f4fa0807eadb2174bd413",
+  "commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "patch": "/course/work/e14-lua-01/repair-work/candidate.patch",
+  "sha256": "fbc71d9f5698249a1ce037b3027d6f3ecb720b5dd903672cd3d94949ddbe41c8",
+  "validation": {
+    "accepted": true,
+    "checks": {
+      "before": true,
+      "after": true
+    },
+    "stamp_probe": {
+      "before": {
+        "clean": "STAMP-1",
+        "incremental": "STAMP-1",
+        "object_before": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8",
+        "object_after": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8"
+      },
+      "after": {
+        "clean": "STAMP-1",
+        "incremental": "STAMP-2",
+        "object_before": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8",
+        "object_after": "b478784fbbd2ff9d0b53d86060a237f7eec7272414e0e7e9f0800aec5087f481"
+      }
+    },
+    "source_unchanged": false
+  },
+  "input_report": "/course/work/e14-lua-01/incremental/incremental-check.json",
+  "input_report_sha256": "729b83fa295bc5a7d584c3e355e69c4688c0ca15a953c61f7e052f2f078afb45"
+}

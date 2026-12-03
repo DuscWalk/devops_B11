@@ -1,0 +1,87 @@
+[
+  {
+    "target": "src/choices.o",
+    "dependency": "src/choices.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/choices.o",
+    "dependency": "src/match.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/choices.o",
+    "dependency": "src/options.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/fzy.o",
+    "dependency": "src/choices.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/fzy.o",
+    "dependency": "src/match.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/fzy.o",
+    "dependency": "src/options.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/fzy.o",
+    "dependency": "src/tty.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/fzy.o",
+    "dependency": "src/tty_interface.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/match.o",
+    "dependency": "src/bonus.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/match.o",
+    "dependency": "src/match.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/options.o",
+    "dependency": "src/options.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/tty.o",
+    "dependency": "src/tty.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/tty_interface.o",
+    "dependency": "src/choices.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/tty_interface.o",
+    "dependency": "src/match.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/tty_interface.o",
+    "dependency": "src/options.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/tty_interface.o",
+    "dependency": "src/tty.h",
+    "style": "explicit-prerequisites"
+  },
+  {
+    "target": "src/tty_interface.o",
+    "dependency": "src/tty_interface.h",
+    "style": "explicit-prerequisites"
+  }
+]

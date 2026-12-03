@@ -24,3 +24,6 @@ docs/e7/*课程原文* -text
 docs/e8-e9/course/** -text
 labs/e8e10/** -text
 e8e9/evidence/** -text -whitespace
+
+# Preserve E13-E14 raw receipts and terminal whitespace for hash verification.
+e13e14/evidence/** -text -whitespace

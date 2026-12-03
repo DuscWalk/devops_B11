@@ -1,0 +1,11 @@
+{
+  "mode": "e11-a",
+  "profile": "lua-a11",
+  "repo": "/course/data/lua-a11/repo",
+  "base": "f01c405b6d46400925b35c5ace7759d27ece44f3",
+  "target": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "candidate": "/course/data/lua-a11/candidate.Dockerfile",
+  "fixed_report": "/course/data/lua-a11/fixed-md.json",
+  "expected_output": "STAMP-1",
+  "build_timeout": 600
+}

@@ -1,0 +1,31 @@
+IMAGE=course-e11e12:241276007
+test_ssh_loopback_bypasses_internet_proxy (test_api_client.ClientProxyTests.test_ssh_loopback_bypasses_internet_proxy) ... ok
+test_intact_artifact_must_still_match_the_consumer (test_b11_input.ReportBinding.test_intact_artifact_must_still_match_the_consumer) ... ok
+test_accept_current_report (test_contract.Contracts.test_accept_current_report) ... ok
+test_api_rejects_repo_outside_data (test_contract.Contracts.test_api_rejects_repo_outside_data) ... ok
+test_artifact_uses_relative_uri_and_content_hash (test_contract.Contracts.test_artifact_uses_relative_uri_and_content_hash) ... ok
+test_changed_artifact_is_rejected (test_contract.Contracts.test_changed_artifact_is_rejected) ... ok
+test_existing_evidence_not_overwritten (test_contract.Contracts.test_existing_evidence_not_overwritten) ... ok
+test_reject_failed_upstream (test_contract.Contracts.test_reject_failed_upstream) ... ok
+test_reject_old_commit (test_contract.Contracts.test_reject_old_commit) ... ok
+test_reject_schema (test_contract.Contracts.test_reject_schema) ... ok
+test_reject_wrong_artifact_kind (test_contract.Contracts.test_reject_wrong_artifact_kind) ... ok
+test_same_key_same_request_same_job (test_contract.Contracts.test_same_key_same_request_same_job) ... ok
+test_rejects_candidate_hash_tampering (test_draft_review.DraftReviewTests.test_rejects_candidate_hash_tampering) ... ok
+test_accept_repairs_all_edges_and_rebuilds_real_header_dependents (test_fzy_profile.FzyProfileTests.test_accept_repairs_all_edges_and_rebuilds_real_header_dependents) ... ok
+test_partial_repair_is_rejected_without_source_write (test_fzy_profile.FzyProfileTests.test_partial_repair_is_rejected_without_source_write) ... ok
+test_real_history_and_incremental_observation (test_fzy_profile.FzyProfileTests.test_real_history_and_incremental_observation) ... ok
+test_stale_commit_and_unsafe_dependencies_are_rejected (test_fzy_profile.FzyProfileTests.test_stale_commit_and_unsafe_dependencies_are_rejected) ... ok
+test_rejects_corruption_stale_target_and_disagreeing_findings (test_image_report.ReportTransferTests.test_rejects_corruption_stale_target_and_disagreeing_findings) ... ok
+test_rejects_fixed_reports_and_failed_producer (test_image_report.ReportTransferTests.test_rejects_fixed_reports_and_failed_producer) ... ok
+test_resolves_daemon_host_mount_not_container_path (test_image_report.ReportTransferTests.test_resolves_daemon_host_mount_not_container_path) ... ok
+test_transfer_preserves_exact_bytes_and_producer_task (test_image_report.ReportTransferTests.test_transfer_preserves_exact_bytes_and_producer_task) ... ok
+test_archive_members_repair_and_stale_binary (test_lua_profile.LuaArchiveTest.test_archive_members_repair_and_stale_binary) ... ok
+test_fixed_report_commit_mismatch_stops_repair (test_ws_e11.StudentE11B.test_fixed_report_commit_mismatch_stops_repair) ... ok
+test_macro_fixed_report_updates_definition_line (test_ws_e11.StudentE11B.test_macro_fixed_report_updates_definition_line) ... ok
+test_mixed_fixed_report_appends_target_line (test_ws_e11.StudentE11B.test_mixed_fixed_report_appends_target_line) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 11.753s
+
+OK

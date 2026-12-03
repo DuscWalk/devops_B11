@@ -1,0 +1,5 @@
+{
+  "role": "draft",
+  "http": 422,
+  "error": "{\"status\": \"FAILED\", \"role\": \"draft\", \"job_id\": \"job-aa0997234640469a88ca5c497fa290aa\", \"trace_id\": \"trace-ab94c2618e0f41949fca6b690a351afa\", \"error_code\": \"TIMEOUT\"}\n"
+}

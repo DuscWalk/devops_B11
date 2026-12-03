@@ -1,0 +1,222 @@
+{
+  "executor": "241276007",
+  "host": "Huawei Cloud 2GB",
+  "runs": [
+    {
+      "path": "work/e14-sample-final",
+      "status": "SUCCEEDED",
+      "job_id": "job-0ab3922ad1dd436bbe67933d18d4a071",
+      "trace_id": "trace-7adbeb7b2a544eee8c72128c64fe8085",
+      "base_commit": "3ccf42903a0894e66e0a75535b4e2222264a0960",
+      "target_commit": "b08d0c16e9d9597ed68ec51b0cde551db98062fa",
+      "artifacts_checked": 162,
+      "input_report_sha256": "453486f9f16ba99145c1f6c4bc67b16ee35584f5c603cade53a3d3f6de203969",
+      "draft_image_id": "sha256:2a776c1cbbcc8bdf2b2fcd5c13eeebe38052891f449de94e90a7213315f4f01d",
+      "missing_before": 2,
+      "missing_after": 0,
+      "draft_baseline_failure": "MISSING_MAKE"
+    },
+    {
+      "path": "work/e14-fzy-01",
+      "status": "SUCCEEDED",
+      "job_id": "job-34c24f8a28734631bb49466d32b0aaac",
+      "trace_id": "trace-16e7510f52f04f8fa55e09860acfeabd",
+      "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+      "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+      "artifacts_checked": 537,
+      "input_report_sha256": "c73b5387d36b1d1bc57e9a16307293eb6f3a9b030a3c3591c4d83acc205d7ea4",
+      "draft_image_id": "sha256:0196c023191b739858dc22608c35c0d816406d547dfa66f58a0fbd20e7822018",
+      "missing_before": 17,
+      "missing_after": 0,
+      "draft_baseline_failure": "MISSING_MAKE"
+    },
+    {
+      "path": "work/e14-lua-01",
+      "status": "SUCCEEDED",
+      "job_id": "job-7dfd05f58b9c4b3195ec96a9e7c45291",
+      "trace_id": "trace-2bd211b2479f4fa0807eadb2174bd413",
+      "base_commit": "f01c405b6d46400925b35c5ace7759d27ece44f3",
+      "target_commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+      "artifacts_checked": 1401,
+      "input_report_sha256": "729b83fa295bc5a7d584c3e355e69c4688c0ca15a953c61f7e052f2f078afb45",
+      "draft_image_id": "sha256:94b2786b60bc8bd397db01cc2fe66c3afb04a176431d1c046686eb13e843d1e8",
+      "missing_before": 1,
+      "missing_after": 0,
+      "draft_baseline_failure": "MISSING_MAKE"
+    },
+    {
+      "path": "work/e13-lua-faults-02/c4/recovery",
+      "status": "SUCCEEDED",
+      "job_id": "job-984dd9a1fb3c4502ade94d9fdf5993a1",
+      "trace_id": "trace-120b12a7af944fa1bb6142f79e040a47",
+      "base_commit": "f01c405b6d46400925b35c5ace7759d27ece44f3",
+      "target_commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+      "artifacts_checked": 1401,
+      "input_report_sha256": "1710934fc0d4786e4c7d21eef50f80247da2be65cc1c1ffe6da40f9d57d582ee",
+      "draft_image_id": "sha256:f3567e407d39cf67e894241ee01b81464a85099f23778403ec6a0e65b6d510d0",
+      "missing_before": 1,
+      "missing_after": 0,
+      "draft_baseline_failure": "MISSING_MAKE"
+    },
+    {
+      "path": "work/e13-fzy-faults-01/c4/recovery",
+      "status": "SUCCEEDED",
+      "job_id": "job-ee06e191e33f4f73a632969d43ca85e0",
+      "trace_id": "trace-402162c4305446ccad426a0011c3d483",
+      "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+      "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+      "artifacts_checked": 537,
+      "input_report_sha256": "09ea041c9282e256ccf7b79556edaa60f8f81c1ef14d9d3210c72f827434587e",
+      "draft_image_id": "sha256:c4f26915d753bcfd62a8afade87c6d986df1c49c4d50acbc163f2143869f610f",
+      "missing_before": 17,
+      "missing_after": 0,
+      "draft_baseline_failure": "MISSING_MAKE"
+    }
+  ],
+  "services": [
+    {
+      "role": "draft",
+      "id": "d4803cf42792724a70a7ec19d0ee0281ce4eabfa4ba7944cfafed156191f5658",
+      "image_id": "sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54",
+      "user": "1000:1000",
+      "health": "healthy",
+      "oom_killed": false,
+      "mounts": [
+        {
+          "source": "/home/duscwalk/DevOps/lab13/e13-e14-20261203",
+          "target": "/course",
+          "rw": true
+        },
+        {
+          "source": "/var/run/docker.sock",
+          "target": "/var/run/docker.sock",
+          "rw": true
+        }
+      ],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18083"
+          }
+        ]
+      },
+      "memory_limit": 805306368,
+      "nano_cpus": 1000000000,
+      "pids_limit": 128,
+      "cap_add": null,
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "role": "echecker",
+      "id": "9b5da4d1ea93ec4738181c5e0427fd5e4b2ebc3635266d589b624297711faf8d",
+      "image_id": "sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54",
+      "user": "1000:1000",
+      "health": "healthy",
+      "oom_killed": false,
+      "mounts": [
+        {
+          "source": "/home/duscwalk/DevOps/lab13/e13-e14-20261203",
+          "target": "/course",
+          "rw": true
+        }
+      ],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18082"
+          }
+        ]
+      },
+      "memory_limit": 805306368,
+      "nano_cpus": 1000000000,
+      "pids_limit": 128,
+      "cap_add": null,
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "role": "mdfixer",
+      "id": "be9d4a946092576c670e3ba99aa6425d661e78fedbcdef3455bb1d330b8134d2",
+      "image_id": "sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54",
+      "user": "1000:1000",
+      "health": "healthy",
+      "oom_killed": false,
+      "mounts": [
+        {
+          "source": "/home/duscwalk/DevOps/lab13/e13-e14-20261203",
+          "target": "/course",
+          "rw": true
+        }
+      ],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18084"
+          }
+        ]
+      },
+      "memory_limit": 805306368,
+      "nano_cpus": 1000000000,
+      "pids_limit": 128,
+      "cap_add": null,
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    },
+    {
+      "role": "buildchecker",
+      "id": "fd897dead30398c4b96d94cc02778edb15ffc92c3832a07ef81288299c2fa647",
+      "image_id": "sha256:a3b28a83d189effc2f423aed3f2096b0bf7faf530cd226a8a95f37a2526ffb54",
+      "user": "1000:1000",
+      "health": "healthy",
+      "oom_killed": false,
+      "mounts": [
+        {
+          "source": "/home/duscwalk/DevOps/lab13/e13-e14-20261203",
+          "target": "/course",
+          "rw": true
+        }
+      ],
+      "ports": {
+        "8080/tcp": [
+          {
+            "HostIp": "127.0.0.1",
+            "HostPort": "18081"
+          }
+        ]
+      },
+      "memory_limit": 805306368,
+      "nano_cpus": 1000000000,
+      "pids_limit": 128,
+      "cap_add": [
+        "CAP_SYS_PTRACE"
+      ],
+      "security_opt": [
+        "no-new-privileges:true"
+      ]
+    }
+  ],
+  "current_disk_source_sha256": {
+    "labs/e13e14/handoff_a_to_b.py": "42c3dae65cd22bd4cdd66617bf31050a694ed0b76c12ab9206ef9f3d32a02f6c",
+    "labs/e13e14/prepare_sample.py": "9357520ba2d6b64c2524844c75c095211d82097aac0675cef23ff57bab05c0d2",
+    "labs/e13e14/collect_evidence.py": "3b4379f582f51fec4e67bd5959919b3133a024aa7aafb7ce4de38301c787cee4",
+    "labs/e13e14/fault_probes.py": "7137c902df49e7391d019810add51c4ef9f6872642ff3f6f91ad43c29845f697",
+    "labs/e13e14/orchestrate.py": "9ddad18e0954a622ae34f34633fdc2ad00074a569e75e342ac30fb6a00052cb6",
+    "labs/e13e14/verify_faults.py": "47d2a908f71c26051b2cb95eb5ffa4801d5e761dfa98ac47eccb3ca160c8f9c0",
+    "labs/e13e14/verify_visible.py": "4965629183c3718f4dd274b7cdb4e94dcae14f6b7a1cb78a768a8ba302bb869b",
+    "labs/e13e14/service.py": "e66cddb70d4b107665a9b703552674bc766b7e5f94c015687ea16332cec7c8cb",
+    "labs/e13e14/profiles.py": "6c51c91d8e1dcdc1a2cc249d8285f3a62e72d8120db541dd755c736966d11ecf",
+    "labs/e13e14/scan_runtime_logs.py": "3af63f2de173caf2910722d79434bd8473d639325fb25e2b1d3a695e33c67976",
+    "labs/e13e14/compose.yaml": "fef5d43582ceb41397a350b05e102783789d1b40b1c924f29618254501a8acd7",
+    "labs/e11e12/pipeline.py": "ddb54f87ae700aef378b0e5175accb8bfb5aeeb0458515b09cd3b6779dcb52fb",
+    "labs/e11e12/lua_profile.py": "6f97fa9b12ededf6b84b520467abd0144c4271ba9ad4dd939d2c0b286aca0a9b",
+    "scripts/secret_scan.py": "8700b0eeb9f2ff1d1b120696ea2e93b91aeab6d8378cfe962d00ae4ce6b9d5ab",
+    "scripts/secret_scan_allowlist.json": "0eb783cac3c66ab3e7cd333bde9bc3dbac562c7b240399d5e8c495f700cb5f04"
+  }
+}

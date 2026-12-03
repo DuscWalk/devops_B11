@@ -1,0 +1,376 @@
+{"role": "buildchecker", "job_id": "job-d4edebad675d43f4b39858e38d38a253", "trace_id": "trace-4fc61bc17aa143d4b2033ec60ca096e1", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 469}
+{"role": "buildchecker", "job_id": "job-d4edebad675d43f4b39858e38d38a253", "trace_id": "trace-4fc61bc17aa143d4b2033ec60ca096e1", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 244}
+{"role": "buildchecker", "job_id": "job-d4edebad675d43f4b39858e38d38a253", "trace_id": "trace-4fc61bc17aa143d4b2033ec60ca096e1", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 240}
+{"role": "buildchecker", "job_id": "job-34c24f8a28734631bb49466d32b0aaac", "trace_id": "trace-16e7510f52f04f8fa55e09860acfeabd", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1733}
+{"role": "buildchecker", "job_id": "job-34c24f8a28734631bb49466d32b0aaac", "trace_id": "trace-16e7510f52f04f8fa55e09860acfeabd", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1530}
+{"role": "buildchecker", "job_id": "job-34c24f8a28734631bb49466d32b0aaac", "trace_id": "trace-16e7510f52f04f8fa55e09860acfeabd", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1480}
+{"role": "buildchecker", "job_id": "job-7dfd05f58b9c4b3195ec96a9e7c45291", "trace_id": "trace-2bd211b2479f4fa0807eadb2174bd413", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8743}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 46470)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-7dfd05f58b9c4b3195ec96a9e7c45291", "trace_id": "trace-2bd211b2479f4fa0807eadb2174bd413", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8661}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 45886)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-7dfd05f58b9c4b3195ec96a9e7c45291", "trace_id": "trace-2bd211b2479f4fa0807eadb2174bd413", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8521}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 33724)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-a0e9bacd04464e9ab6701785396e5a49", "trace_id": "trace-4a1f43c3287742b5994d92ccc4c90869", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8841}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 39972)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-a0e9bacd04464e9ab6701785396e5a49", "trace_id": "trace-4a1f43c3287742b5994d92ccc4c90869", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8925}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 40010)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-a0e9bacd04464e9ab6701785396e5a49", "trace_id": "trace-4a1f43c3287742b5994d92ccc4c90869", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8429}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44160)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-2c397ad25e9f49ed85636c80d2bb276f", "trace_id": "trace-62201fbf201c4b5bbe16b75f34def7e6", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8676}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 44186)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-984dd9a1fb3c4502ade94d9fdf5993a1", "trace_id": "trace-120b12a7af944fa1bb6142f79e040a47", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8579}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 38624)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-984dd9a1fb3c4502ade94d9fdf5993a1", "trace_id": "trace-120b12a7af944fa1bb6142f79e040a47", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 9098}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 56716)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-984dd9a1fb3c4502ade94d9fdf5993a1", "trace_id": "trace-120b12a7af944fa1bb6142f79e040a47", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8651}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 37478)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-8e32673863d7441a981b953211ac2d43", "trace_id": "trace-18f65ed78ca34efc8012c7aa35f50c36", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 8618}
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 33790)
+Traceback (most recent call last):
+  File "/usr/local/lib/python3.13/socketserver.py", line 318, in _handle_request_noblock
+    self.process_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 349, in process_request
+    self.finish_request(request, client_address)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 766, in __init__
+    self.handle()
+    ~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 447, in handle
+    self.handle_one_request()
+    ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/local/lib/python3.13/http/server.py", line 435, in handle_one_request
+    method()
+    ~~~~~~^^
+  File "/course/labs/e13e14/service.py", line 123, in do_GET
+    self.reply(200,{'status':'ok','role':ROLE}) if self.path=='/health' else self.reply(404,{'error':'NOT_FOUND'})
+    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/course/labs/e13e14/service.py", line 120, in reply
+    self.wfile.write(body)
+    ~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/local/lib/python3.13/socketserver.py", line 845, in write
+    self._sock.sendall(b)
+    ~~~~~~~~~~~~~~~~~~^^^
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+{"role": "buildchecker", "job_id": "job-ee06e191e33f4f73a632969d43ca85e0", "trace_id": "trace-402162c4305446ccad426a0011c3d483", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1669}
+{"role": "buildchecker", "job_id": "job-ee06e191e33f4f73a632969d43ca85e0", "trace_id": "trace-402162c4305446ccad426a0011c3d483", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1380}
+{"role": "buildchecker", "job_id": "job-ee06e191e33f4f73a632969d43ca85e0", "trace_id": "trace-402162c4305446ccad426a0011c3d483", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1375}
+{"role": "buildchecker", "job_id": "job-8f6b5ffd07444baea28a056471a6bd8e", "trace_id": "trace-0ca8e6a0d03b4994881f9727ed0a6073", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 1437}
+{"role": "buildchecker", "job_id": "job-0ab3922ad1dd436bbe67933d18d4a071", "trace_id": "trace-7adbeb7b2a544eee8c72128c64fe8085", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 437}
+{"role": "buildchecker", "job_id": "job-0ab3922ad1dd436bbe67933d18d4a071", "trace_id": "trace-7adbeb7b2a544eee8c72128c64fe8085", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 234}
+{"role": "buildchecker", "job_id": "job-0ab3922ad1dd436bbe67933d18d4a071", "trace_id": "trace-7adbeb7b2a544eee8c72128c64fe8085", "status": "SUCCEEDED", "error_code": null, "elapsed_ms": 237}
