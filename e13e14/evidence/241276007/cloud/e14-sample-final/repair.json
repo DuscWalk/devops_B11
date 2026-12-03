@@ -1,0 +1,31 @@
+{
+  "name": "repair",
+  "commit": "b08d0c16e9d9597ed68ec51b0cde551db98062fa",
+  "job_id": "job-0ab3922ad1dd436bbe67933d18d4a071",
+  "trace_id": "trace-7adbeb7b2a544eee8c72128c64fe8085",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "role": "mdfixer",
+    "job_id": "job-0ab3922ad1dd436bbe67933d18d4a071",
+    "trace_id": "trace-7adbeb7b2a544eee8c72128c64fe8085",
+    "commit": "b08d0c16e9d9597ed68ec51b0cde551db98062fa",
+    "patch": "/course/work/e14-sample-final/repair-work/candidate.patch",
+    "sha256": "88074f66c291dcad1344c48f6a2b9ddd42d235d9d0415c85fb33310c5b7cb2af",
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false
+    },
+    "input_report": "/course/work/e14-sample-final/incremental/incremental-check.json",
+    "input_report_sha256": "453486f9f16ba99145c1f6c4bc67b16ee35584f5c603cade53a3d3f6de203969"
+  }
+}

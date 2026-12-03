@@ -57,7 +57,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/secret_scan.py . --history 2>&1 | tee work/ci/source-scan.log
+          python3 ../../../scripts/secret_scan.py ../../.. --history 2>&1 | tee work/ci/source-scan.log
 
       - name: Build the service image
         shell: bash
@@ -70,7 +70,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/secret_scan.py . --image "$IMAGE" 2>&1 | tee work/ci/image-scan.log
+          python3 ../../../scripts/secret_scan.py ../../.. --image "$IMAGE" 2>&1 | tee work/ci/image-scan.log
 
       - name: Run the real component and fault gate
         shell: bash

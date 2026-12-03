@@ -1,0 +1,15 @@
+test_changed_inner_artifact_is_rejected (test_handoff.HandoffTests) ... ok
+test_live_a_report_becomes_b_input_with_provenance (test_handoff.HandoffTests) ... ok
+test_other_target_is_rejected (test_handoff.HandoffTests) ... ok
+test_empty_second_scan_root_is_incomplete (test_regressions.RegressionTests) ... ok
+test_fake_key_redacted (test_regressions.RegressionTests) ... ok
+test_fixed_report_changed_bytes_rejected (test_regressions.RegressionTests) ... ok
+test_json_array_rejected_without_killing_http_service (test_regressions.RegressionTests) ... {"role": "", "job_id": null, "trace_id": null, "status": "FAILED", "error_code": "INVALID_REQUEST", "elapsed_ms": 0}
+ok
+test_reviewed_expression_does_not_exempt_new_keys (test_regressions.RegressionTests) ... ok
+test_tracked_unicode_filename_is_scanned (test_regressions.RegressionTests) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.046s
+
+OK

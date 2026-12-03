@@ -1,0 +1,33 @@
+{
+  "name": "incremental-check",
+  "commit": "b08d0c16e9d9597ed68ec51b0cde551db98062fa",
+  "job_id": "job-d4edebad675d43f4b39858e38d38a253",
+  "trace_id": "trace-4fc61bc17aa143d4b2033ec60ca096e1",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "role": "echecker",
+    "job_id": "job-d4edebad675d43f4b39858e38d38a253",
+    "trace_id": "trace-4fc61bc17aa143d4b2033ec60ca096e1",
+    "commit": "b08d0c16e9d9597ed68ec51b0cde551db98062fa",
+    "report": "/course/work/e14-sample-04/incremental/incremental-check.json",
+    "sha256": "fe74fb8ee32485fbdeffd8b8d66c6c7d79c391708cd56e325dc8f9a6d08eacd2",
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "config.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "main.o",
+        "dependency": "extra.h"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "main.o",
+        "dependency": "unused.h"
+      }
+    ]
+  }
+}

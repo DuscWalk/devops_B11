@@ -1,0 +1,346 @@
+{
+  "status": "SUCCEEDED",
+  "role": "echecker",
+  "job_id": "job-984dd9a1fb3c4502ade94d9fdf5993a1",
+  "trace_id": "trace-120b12a7af944fa1bb6142f79e040a47",
+  "commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "report": "/course/work/e13-lua-faults-02/c4/recovery/incremental/incremental-check.json",
+  "sha256": "1710934fc0d4786e4c7d21eef50f80247da2be65cc1c1ffe6da40f9d57d582ee",
+  "findings": [
+    {
+      "type": "REDUNDANT",
+      "target": "lapi.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lapi.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "MISSING",
+      "target": "lauxlib.o",
+      "dependency": "lbuild.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lauxlib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lauxlib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lbaselib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lbaselib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lcode.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lcode.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lcorolib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lcorolib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lctype.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lctype.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldblib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldblib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldebug.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldebug.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldo.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldo.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldump.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ldump.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lfunc.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lfunc.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lgc.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lgc.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "linit.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "linit.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "liolib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "liolib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "llex.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "llex.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lmathlib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lmathlib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lmem.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lmem.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "loadlib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "loadlib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lobject.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lobject.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lopcodes.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lopcodes.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "loslib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "loslib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lparser.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lparser.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lstate.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lstate.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lstring.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lstring.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lstrlib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lstrlib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltable.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltable.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltablib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltablib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltests.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltests.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltm.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "ltm.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lundump.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lundump.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lutf8lib.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lutf8lib.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lvm.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lvm.o",
+      "dependency": "makefile"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lzio.o",
+      "dependency": "ltests.h"
+    },
+    {
+      "type": "REDUNDANT",
+      "target": "lzio.o",
+      "dependency": "makefile"
+    }
+  ]
+}

@@ -41,6 +41,15 @@ def load_artifact(path, expected_sha256):
         raise Failure('ARTIFACT_HASH_MISMATCH','Artifact content changed during transfer')
     return json.loads(data)
 
+def fixed_input(request, target):
+    path = Path(request['fixed_report'])
+    expected = request.get('fixed_report_sha256')
+    envelope = load_artifact(path, expected) if expected is not None else json.loads(path.read_text(encoding='utf-8'))
+    check_envelope(envelope, target, 'fixed-md')
+    if envelope['data'].get('commit') != target:
+        raise Failure('STALE_REPORT', 'Fixed report data commit mismatch')
+    return envelope
+
 def repair_input(path, digest, mode, target, job_id, trace_id):
     envelope = load_artifact(path, digest)
     check_envelope(envelope, target, 'fixed-md' if mode == 'e11-b' else 'incremental-check')
@@ -149,6 +158,8 @@ def execute(request, out, job_id=None, *, draft_resume=None):
             scan_project, patch_project, validate_project = lua_profile.scan, lua_profile.patch, lua_profile.validate
             makefile = 'makefile'
         result.update(base_commit=base_sha,target_commit=target_sha)
+        if mode == 'e11-b':
+            fixed_input(request, target_sha)
         if mode in ('e11-b','e12') and draft_resume is None:
             from draft.autobuild import auto_build
             candidate=Path(request['candidate']).resolve()
@@ -186,12 +197,8 @@ def execute(request, out, job_id=None, *, draft_resume=None):
             md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
         else:
             # E11-B still consumes a fixed MD input, separately from A's live output.
-            fixed=Path(request['fixed_report'])
-            envelope=json.loads(fixed.read_text(encoding='utf-8'))
-            check_envelope(envelope,target_sha,'fixed-md')
+            envelope=fixed_input(request,target_sha)
             current=envelope['data']
-            if current.get('commit') != target_sha:
-                raise Failure('STALE_REPORT','Fixed report data commit mismatch')
             save(out/'fixed-md-input.json',envelope)
             md_envelope=stage('fixed-md',target_sha,current,[out/'fixed-md-input.json'])
         if mode in ('e11-b','e12'):

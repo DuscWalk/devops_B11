@@ -1,0 +1,16 @@
+FOUND  HANDOFF.md:563  LLM/API Key  sk-F***
+FOUND  e4/README.md:172  LLM/API Key  sk-F***
+FOUND  e4/scripts/secret_scan.py:20  LLM/API Key  sk-F***
+FOUND  e4/services/buildchecker/tests/test_cli.py:79  密钥赋值  fake***
+FOUND  e4/services/buildchecker/tests/test_cli.py:89  密钥赋值  fake***
+FOUND  e4/services/buildchecker/tests/test_cli.py:90  LLM/API Key  sk-F***
+FOUND  e4/services/buildchecker/tests/test_cli.py:92  密钥赋值  {sec***
+FOUND  e4/work/RERUN-241250091.md:105  LLM/API Key  sk-F***
+FOUND  e4/work/RERUN-241250095.md:76  LLM/API Key  sk-F***
+FOUND  e4/work/RERUN-241250095.md:76  密钥赋值  sk-F***
+FOUND  e4/work/RERUN-241250095.md:84  LLM/API Key  sk-F***
+FOUND  e4/work/RERUN-241250095.md:91  密钥赋值  sk-d***
+FOUND  fixtures/lua5.4-md/testes/errors.lua:37  密钥赋值  stri***
+FOUND  fixtures/lua5.4-md/testes/locals.lua:1075  密钥赋值  coro***
+FOUND  隔离扫描探针.txt:1  LLM/API Key  sk-f***
+密钥检查：发现 15 处疑似泄露（文件 223 个）

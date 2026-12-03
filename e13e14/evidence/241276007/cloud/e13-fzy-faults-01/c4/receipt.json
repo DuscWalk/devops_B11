@@ -1,0 +1,47 @@
+{
+  "case": "C4",
+  "status": "FAILED",
+  "draft_status": "TIMED_OUT",
+  "marker": "E13_C4_6fe008eca046402eb4b30fccb647925a",
+  "observed_processes": [
+    {
+      "pid": 979199,
+      "ppid": 979188,
+      "starttime": "426804707",
+      "command": "/bin/sh -c echo E13_C4_6fe008eca046402eb4b30fccb647925a && sleep 180 && echo E13_C4_6fe008eca046402eb4b30fccb647925a_UNEXPECTED_COMPLETION "
+    },
+    {
+      "pid": 979214,
+      "ppid": 979199,
+      "starttime": "426804719",
+      "command": "sleep 180 "
+    }
+  ],
+  "remaining_processes": [],
+  "hang_layer_entered": true,
+  "http_result": {
+    "schema_version": "e14-compose-1",
+    "job_id": "job-1d4e439b68ce4b478217453d351823ca",
+    "trace_id": "trace-75ca92632d3244f085785a71d235d8ab",
+    "status": "FAILED",
+    "stages": [],
+    "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+    "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+    "project_profile": "fzy",
+    "error": "draft HTTP 422: {\"status\": \"FAILED\", \"role\": \"draft\", \"job_id\": \"job-1d4e439b68ce4b478217453d351823ca\", \"trace_id\": \"trace-75ca92632d3244f085785a71d235d8ab\", \"error_code\": \"TIMEOUT\"}\n"
+  },
+  "injected_timeout_seconds": 15,
+  "running_containers_after": [
+    "d4803cf42792 b11-e14-241276007-draft-1 a3b28a83d189",
+    "9b5da4d1ea93 b11-e14-241276007-echecker-1 a3b28a83d189",
+    "be9d4a946092 b11-e14-241276007-mdfixer-1 a3b28a83d189",
+    "fd897dead303 b11-e14-241276007-buildchecker-1 a3b28a83d189",
+    "dc6f75f2b501 b11-e12-runtime-20261203 course-e11e12:241276007",
+    "1a9f6319efec b11-e12-lua-20261203 course-e11e12:241276007",
+    "80cfedfafeaa b11-e12-241276007-20261129 course-e11e12:241276007",
+    "108860420e8c ecstatic_goldstine course-e11e12:241250112",
+    "23dabc45db2f crazy_saha course-e11e12:241250110"
+  ],
+  "recovery_job": "job-ee06e191e33f4f73a632969d43ca85e0",
+  "recovery_status": "SUCCEEDED"
+}
