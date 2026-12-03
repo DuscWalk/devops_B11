@@ -19,7 +19,7 @@ fzy 请求为 `e11e12/handoff/e12-fzy.json`。五阶段 draft/full-check/increme
 
 本机通过 SSH 转发访问华为云实验服务器：job_id `job-ca78f44e7830402fb2b2a6bf4b5fdb9d`，trace_id `trace-0bd6da2058bc446b9b6a2f98c134b37a`。重复键返回同一任务，改 target 复用键返回 409。客户端下载五份阶段报告，逐个核对 job/trace/commit、长度和摘要；补丁 514 字节，SHA256 `175143d88ed6d0c4ee8f573a9ebc064c69971fd748b2ddad00372f9590b61e52`。当次客户端文件 SHA256 `073393710af2407244e87c033e98ccf3d3a958c46d183d9cdcc9e2c1a7163e16`。
 
-这是 B11 的分机自测；A11 本人的调用收据仍待返回，交接见 `docs/e11-e12/A11联调交接.md`。
+这是 B11 的分机自测；A11 本人的调用记录见A组提交。
 
 ## 真实数据
 
@@ -42,7 +42,7 @@ C0 `04c342cd0bbff6f9a790ba1f3abc79517bbec096`；C1 `28195b3a709995354b6c33cec9bb
 | E11-B、E12、E11-A 辅助对照 | e11e12/evidence/241276007-20261129/server.tar.gz | 全部 SUCCEEDED；不代表 A11 个人执行 |
 | SSH HTTP 自测 | 同目录 ssh-client.tar.gz | 同任务、同轮报告摘要、补丁摘要及零 MD 全通过 |
 | 真实来源与运行摘要 | 同目录 summary.json；e11e12/projects/fzy/upstream.bundle | 原上游历史与逐文件结果可复核 |
-| A11 交接 | docs/e11-e12/A11联调交接.md | 客户端与服务端请求已准备；待 A11 本人运行 |
+| A11 交接 | docs/e11-e12/A11联调交接.md | 客户端与服务端请求已准备；A 组记录见A组提交 |
 
 范围：fzy 六个对象和当前 Make 配置；保守失效，未覆盖任意 C/Make 项目。未执行依赖 Ruby 的 acceptance 测试。候选是人工回放，不声称调用模型 API。
 
