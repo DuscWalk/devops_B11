@@ -93,18 +93,23 @@ def full(project, folder, profile='teaching'):
 def normalized(findings, targets=('main.o','helper.o')):
     return sorted((f['type'],f['target'],f['dependency']) for f in findings if f['target'] in targets)
 
-def execute(request, out, job_id=None):
+def execute(request, out, job_id=None, *, draft_resume=None):
     job_id = job_id or 'job-'+uuid.uuid4().hex
     trace_id = 'trace-'+uuid.uuid4().hex
-    if out.exists() and any(out.iterdir()):
+    if draft_resume is None and out.exists() and any(out.iterdir()):
         raise Failure('OUTPUT_EXISTS', 'Use a fresh output directory')
     out.mkdir(parents=True, exist_ok=True)
     result = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'status':'RUNNING','stages':[]}
+    if draft_resume is not None:
+        result = draft_resume
+        job_id, trace_id = result['job_id'], result['trace_id']
     save(out/'request.json',request)
     def stage(name, commit, payload, files=()):
         envelope = {'schema_version':'e11e12-1','job_id':job_id,'trace_id':trace_id,'kind':name,
                     'commit':commit,'status':'SUCCEEDED','data':payload,
                     'artifacts':[artifact(p,out,job_id) for p in files]}
+        if draft_resume is not None:
+            envelope['execution_image_id'] = result['execution_image_id']
         save(out/(name+'.json'),envelope)
         result['stages'].append({'name':name,'artifact':artifact(out/(name+'.json'),out,job_id)})
         return envelope
@@ -127,8 +132,14 @@ def execute(request, out, job_id=None):
         if not repo.is_dir():
             raise Failure('INVALID_REQUEST','Repository missing')
         base=out/'base-project'; target=out/'target-project'
-        base_sha=snapshot(repo,request['base'],base,out/'logs',profile)
-        target_sha=snapshot(repo,request['target'],target,out/'logs',profile)
+        if draft_resume is None:
+            base_sha=snapshot(repo,request['base'],base,out/'logs',profile)
+            target_sha=snapshot(repo,request['target'],target,out/'logs',profile)
+        else:
+            base_sha, target_sha = result['base_commit'], result['target_commit']
+            for project, sha in ((base, base_sha), (target, target_sha)):
+                if command(['git','rev-parse','HEAD'], project, out/'logs'/(project.name+'-runtime-head.log')) != sha:
+                    raise Failure('STALE_REPORT','Runtime project commit mismatch')
         if profile == 'lua-a11':
             import lua_profile
             base, target = base/lua_profile.SUBDIR, target/lua_profile.SUBDIR
@@ -138,7 +149,7 @@ def execute(request, out, job_id=None):
             scan_project, patch_project, validate_project = lua_profile.scan, lua_profile.patch, lua_profile.validate
             makefile = 'makefile'
         result.update(base_commit=base_sha,target_commit=target_sha)
-        if mode in ('e11-b','e12'):
+        if mode in ('e11-b','e12') and draft_resume is None:
             from draft.autobuild import auto_build
             candidate=Path(request['candidate']).resolve()
             draft_project=fzy_profile.prepare_draft(target,out) if profile == 'fzy' else target
@@ -148,6 +159,8 @@ def execute(request, out, job_id=None):
             if draft['status']!='SUCCEEDED':
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
             stage('draft',target_sha,draft,[out/'draft-build/result.json'])
+            from image_runtime import continue_in_image
+            return continue_in_image(request, out, result, draft['attempts'][-1]['image_id'])
         if mode in ('e11-a','e12'):
             base_full=full(base,out/'baseline-full',profile)
             old=scan_project(base)
@@ -164,6 +177,12 @@ def execute(request, out, job_id=None):
             reference=full(target,out/'target-full',profile)
             if normalized(reference['findings'],object_targets) != normalized(current['findings'],object_targets):
                 raise Failure('FINDINGS_MISMATCH','Incremental/full object-target findings differ')
+            if request.get('external_report'):
+                from external_report import consume
+                current, origin = consume(request['external_report'],target_sha,current,object_targets)
+                (out/'external-report.json').write_bytes(Path(origin['path']).read_bytes())
+                save(out/'external-report-origin.json',origin)
+                current = {**current, 'external_origin':origin}
             md_envelope=stage('incremental-check',target_sha,current,[out/'incremental-report.json',out/'target-full/findings.json'])
         else:
             # E11-B still consumes a fixed MD input, separately from A's live output.
@@ -196,7 +215,7 @@ def execute(request, out, job_id=None):
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
         result.update(status='TIMED_OUT' if isinstance(exc,subprocess.TimeoutExpired) else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
-    result['artifacts']=[artifact(p,out,job_id) for p in sorted(out.rglob('*')) if p.is_file() and '.git' not in p.parts and not p.is_symlink()]
+    result['artifacts']=[artifact(p,out,job_id) for p in sorted(out.rglob('*')) if p.is_file() and '.git' not in p.parts and not p.is_symlink() and p != out/'result.json']
     save(out/'result.json',result)
     return result
 

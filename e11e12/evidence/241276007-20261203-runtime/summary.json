@@ -1,0 +1,50 @@
+{
+  "environment": "2 GB Huawei Cloud; duscwalk",
+  "scope": "B11 execution; E11 and E12 are one assignment",
+  "runs": [
+    {
+      "job_id": "job-0a958fd980d546ff9e376bae874faae3",
+      "trace_id": "trace-da40a1a8ffef4c509ce249df51c200aa",
+      "mode": "e12",
+      "image_id": "sha256:bb5ab442d8904ce09b55875fb3c8bf7bdbc14a0a8f5585a727cd6759946fefd6",
+      "status": "SUCCEEDED",
+      "path": "api-jobs/job-0a958fd980d546ff9e376bae874faae3/evidence",
+      "actor": "B11"
+    },
+    {
+      "job_id": "job-0c9839849c574da6890fe51d4d533a7d",
+      "trace_id": "trace-805d7ba4c0f548ea9d2f8aad74907070",
+      "mode": "e12",
+      "image_id": "sha256:f37902428519525ab846907f00e0073696556347f3b13342be6276ca44958003",
+      "status": "SUCCEEDED",
+      "path": "api-jobs/job-0c9839849c574da6890fe51d4d533a7d/evidence",
+      "actor": "B11",
+      "external_report": {
+        "path": "/course/data/imported-reports/0620a8f2a6551b1459dac4135dc6215c748e273efef6a9925de8fd140ad30acf.json",
+        "sha256": "0620a8f2a6551b1459dac4135dc6215c748e273efef6a9925de8fd140ad30acf",
+        "producer_job_id": "job-0a958fd980d546ff9e376bae874faae3",
+        "producer_trace_id": "trace-da40a1a8ffef4c509ce249df51c200aa",
+        "producer_commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b"
+      },
+      "external_report_actor": "B11 interface self-test"
+    },
+    {
+      "job_id": "job-1c6708275f734c658ef3381c85555c50",
+      "trace_id": "trace-eb006a6e63124aa19b452f4a8ff980e4",
+      "mode": "e11-b",
+      "image_id": "sha256:4dbebd0c3e5b3491539ada03704dcc35d016031c42d0c9e56eced9802c8063e9",
+      "status": "SUCCEEDED",
+      "path": "lua-runtime-e11b",
+      "actor": "B11"
+    },
+    {
+      "job_id": "job-cde1eb355e514dc9b05c5800b048f7f1",
+      "trace_id": "trace-29ff5c30c58d4fee9ad564996608277f",
+      "mode": "e12",
+      "image_id": "sha256:021e9ff6553703b696bf198f08d98d0370dbcb8d3025dbe40a43737b5da7a739",
+      "status": "SUCCEEDED",
+      "path": "lua-runtime-e12",
+      "actor": "B11"
+    }
+  ]
+}
