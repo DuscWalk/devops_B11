@@ -1,0 +1,17 @@
+{
+  "case": "C6",
+  "fake_value_sha256": "6cd661e211557d8b4df3e96d5bc5104b521dc95b24856f8e107dd5da61ffc3ad",
+  "hits": {
+    "workspace": 1,
+    "history": 1,
+    "image": 1,
+    "runtime": 1
+  },
+  "clean": {
+    "workspace": 0,
+    "history": 0,
+    "image": 0,
+    "runtime": 0
+  },
+  "cleanup": "Only isolated fake image, fake file and disposable repository history removed"
+}

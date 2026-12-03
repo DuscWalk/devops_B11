@@ -1,0 +1,7 @@
+[
+  {
+    "target": "lauxlib.o",
+    "dependency": "lbuild.h",
+    "style": "direct"
+  }
+]

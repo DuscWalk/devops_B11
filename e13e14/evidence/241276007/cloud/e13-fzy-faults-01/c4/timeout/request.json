@@ -1,0 +1,11 @@
+{
+  "mode": "e12",
+  "profile": "fzy",
+  "repo": "/course/data/fzy-real/repo",
+  "base": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+  "target": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "candidate": "/course/data/e13-fzy-faults-01-c4/candidate.Dockerfile",
+  "fixed_report": "/course/data/fzy-real/fixed-md.json",
+  "expected_output": "alpha",
+  "build_timeout": 15
+}

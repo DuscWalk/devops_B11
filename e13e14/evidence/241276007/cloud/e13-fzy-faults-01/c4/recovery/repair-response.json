@@ -1,0 +1,24 @@
+{
+  "status": "SUCCEEDED",
+  "role": "mdfixer",
+  "job_id": "job-ee06e191e33f4f73a632969d43ca85e0",
+  "trace_id": "trace-402162c4305446ccad426a0011c3d483",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "patch": "/course/work/e13-fzy-faults-01/c4/recovery/repair-work/candidate.patch",
+  "sha256": "175143d88ed6d0c4ee8f573a9ebc064c69971fd748b2ddad00372f9590b61e52",
+  "validation": {
+    "accepted": true,
+    "checks": {
+      "patch_applies": true,
+      "build": true,
+      "test": true,
+      "header_change": true,
+      "no_missing": true
+    },
+    "error": null,
+    "source_unchanged": false,
+    "rollback": false
+  },
+  "input_report": "/course/work/e13-fzy-faults-01/c4/recovery/incremental/incremental-check.json",
+  "input_report_sha256": "09ea041c9282e256ccf7b79556edaa60f8f81c1ef14d9d3210c72f827434587e"
+}

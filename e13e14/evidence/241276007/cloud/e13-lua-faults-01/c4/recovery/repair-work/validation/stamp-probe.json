@@ -1,0 +1,14 @@
+{
+  "before": {
+    "clean": "STAMP-1",
+    "incremental": "STAMP-1",
+    "object_before": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8",
+    "object_after": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8"
+  },
+  "after": {
+    "clean": "STAMP-1",
+    "incremental": "STAMP-2",
+    "object_before": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8",
+    "object_after": "b478784fbbd2ff9d0b53d86060a237f7eec7272414e0e7e9f0800aec5087f481"
+  }
+}

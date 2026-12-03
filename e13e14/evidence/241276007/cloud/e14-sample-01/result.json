@@ -1,0 +1,198 @@
+{
+  "schema_version": "e14-compose-1",
+  "job_id": "job-95507354bcaf4554b9cc81f47bd57248",
+  "trace_id": "trace-153aa39206364dfe8cb200fb1cdd5bea",
+  "status": "FAILED",
+  "stages": [],
+  "base_commit": "3ccf42903a0894e66e0a75535b4e2222264a0960",
+  "target_commit": "b08d0c16e9d9597ed68ec51b0cde551db98062fa",
+  "project_profile": "teaching",
+  "error": "draft HTTP 422: {\"status\": \"FAILED\", \"role\": \"draft\", \"job_id\": \"job-95507354bcaf4554b9cc81f47bd57248\", \"trace_id\": \"trace-153aa39206364dfe8cb200fb1cdd5bea\", \"error_code\": \"DRAFT_FAILED\"}\n",
+  "artifacts": [
+    {
+      "uri": "base-project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "base-project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "base-project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "base-project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "base-project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "base-project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "base-project/main.c",
+      "sha256": "0da2f94ca7b27cfeae51e4842a4a39f527929b28a82f40b3796d308cc72c1379",
+      "bytes": 113
+    },
+    {
+      "uri": "base-project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "draft-build/iter-01/Dockerfile",
+      "sha256": "d7779ef1fb4681829c7fa2dd0e4444c16742cc29feaf481330ebd86d47827a88",
+      "bytes": 194
+    },
+    {
+      "uri": "draft-build/iter-01/build-stderr.log",
+      "sha256": "39f42c7b0bf9b2f32645857975b080531e31b8a6f0f1f69c376880aeb40d930a",
+      "bytes": 41
+    },
+    {
+      "uri": "draft-build/iter-01/build-stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "uri": "draft-build/project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "draft-build/project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "draft-build/project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "draft-build/project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "draft-build/project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "draft-build/project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "draft-build/project/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "draft-build/project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    },
+    {
+      "uri": "draft-build/result.json",
+      "sha256": "4cfe7c171c730bde3d97e9e6b553fecc5310600238d644ac1ccbbbb527254d43",
+      "bytes": 1613
+    },
+    {
+      "uri": "draft-response.json",
+      "sha256": "7683bf268123c6b6390194918923658c25963950c07632b102511f4f2cd9eb5c",
+      "bytes": 245
+    },
+    {
+      "uri": "logs/base-project-checkout.log",
+      "sha256": "34b7313aec00d71bd0e1db71d2f7d2c5eef75945433026aca0848595b8602e57",
+      "bytes": 38
+    },
+    {
+      "uri": "logs/base-project-clone.log",
+      "sha256": "2b11fd1bb9be6491495090daaee00814802f06f8fce47c31728e24ebb7bb9ef7",
+      "bytes": 101
+    },
+    {
+      "uri": "logs/base-project-resolve.log",
+      "sha256": "7c35c281df44304631320ea043ac07f183beaabe92b270f2afbd833ded75ef13",
+      "bytes": 41
+    },
+    {
+      "uri": "logs/target-project-checkout.log",
+      "sha256": "a479ac28fe6f7822ab3ceb47d169a0b725db71da9b1d677a5b1c9793e41bb7a0",
+      "bytes": 58
+    },
+    {
+      "uri": "logs/target-project-clone.log",
+      "sha256": "69721e5c1dc7a11492aa8d186e63d80dce41c013c3ac485d95277b5c11673fc7",
+      "bytes": 103
+    },
+    {
+      "uri": "logs/target-project-resolve.log",
+      "sha256": "ad5ac1f0bea429b9a0a573f44f6312d1c36847fde58086e4cd45792f909206e4",
+      "bytes": 41
+    },
+    {
+      "uri": "request.json",
+      "sha256": "9b95b2ac95c6e000d299da04e4e6aece1381381c28e57a6431bfe92cfed293f2",
+      "bytes": 368
+    },
+    {
+      "uri": "rollback.json",
+      "sha256": "19a15daa56f9a8f520289214e1fbe7c9339a9983bce8cb29547a5e698520b898",
+      "bytes": 103
+    },
+    {
+      "uri": "target-project/.gitignore",
+      "sha256": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+      "bytes": 8
+    },
+    {
+      "uri": "target-project/Dockerfile.broken",
+      "sha256": "493f94f95181dd9f4cfb8f47beeed4bfd86e3395ab354742d1d201c409a3e745",
+      "bytes": 122
+    },
+    {
+      "uri": "target-project/Makefile",
+      "sha256": "9206301c23ce4cb93c3fc1434037e475cf69f53e132dc541f6028d05e30258b2",
+      "bytes": 227
+    },
+    {
+      "uri": "target-project/config.h",
+      "sha256": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+      "bytes": 16
+    },
+    {
+      "uri": "target-project/extra.h",
+      "sha256": "5e20ae92639ee989af5638bd0308a6a86e71bdb4345f60b962ba9db7265e4f7c",
+      "bytes": 16
+    },
+    {
+      "uri": "target-project/helper.c",
+      "sha256": "90a60f959d215b0b91807c6dd2c94acf6684a9fe26629dc1591e9b2ea773d78c",
+      "bytes": 28
+    },
+    {
+      "uri": "target-project/main.c",
+      "sha256": "1e2e75d84a5a28f44438792dbb33ce888a09fad6597094d998ebaf34fa784312",
+      "bytes": 132
+    },
+    {
+      "uri": "target-project/unused.h",
+      "sha256": "3f7fec0991b34d614462e29b450c76638f07171936a12df337c578c2d1481b37",
+      "bytes": 13
+    }
+  ]
+}
