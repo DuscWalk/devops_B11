@@ -1,0 +1,5 @@
+FROM python:3.13-slim
+WORKDIR /work
+COPY . .
+RUN make a && cc stamp-probe.c liblua.a -lm -ldl -o stamp-probe
+CMD ["./stamp-probe"]

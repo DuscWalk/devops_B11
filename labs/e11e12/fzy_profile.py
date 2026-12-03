@@ -28,33 +28,37 @@ def check_project(project):
 
 
 def scan(project, old=None):
-    from buildchecker.fullcheck import declaration_graph
-    started = time.perf_counter()
     check_project(project)
     # config.h is an upstream-generated, ignored build input, not a rewritten source.
     run(['make', 'config.h'], project)
-    database = run(['make', '-np', 'fzy'], project)
+    sources = [p for folder in (project / 'src', project / 'deps') for p in folder.rglob('*')
+               if p.is_file() and p.suffix in ('.c', '.h')] + [project / 'config.h']
+    return scan_objects(project, old, 'fzy', 'Makefile', TARGETS, sources, 'FZY_GCC_MAKE_DATABASE')
+
+
+def scan_objects(project, old, goal, makefile, targets, sources, profile):
+    from buildchecker.fullcheck import declaration_graph
+    started = time.perf_counter()
+    database = run(['make', '-np', goal], project)
     with tempfile.TemporaryDirectory() as directory:
         db = Path(directory) / 'make-db.txt'
         db.write_text(database)
         graph = declaration_graph(db, str(project.resolve()))
-    declared = {target: sorted(graph[target]['dependencies']) for target in TARGETS}
+    declared = {target: sorted(graph[target]['dependencies']) for target in targets}
     commands = {}
-    for line in run(['make', '-Bn', 'fzy'], project).splitlines():
+    for line in run(['make', '-Bn', goal], project).splitlines():
         argv = shlex.split(line)
         if argv and Path(argv[0]).name in ('cc', 'gcc') and '-c' in argv and '-o' in argv:
             index = argv.index('-o')
             target = argv[index + 1]
-            if target in TARGETS:
+            if target in targets:
                 commands[target] = [arg for arg in argv[:index] + argv[index + 2:] if arg != '-c']
-    if set(commands) != set(TARGETS):
+    if set(commands) != set(targets):
         raise ValueError('UNSUPPORTED_PROJECT: missing compile commands')
     files = {p.relative_to(project).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
-             for folder in (project / 'src', project / 'deps') for p in sorted(folder.rglob('*'))
-             if p.is_file() and p.suffix in ('.c', '.h')}
-    files['config.h'] = hashlib.sha256((project / 'config.h').read_bytes()).hexdigest()
-    key = {'files': files, 'commands': commands, 'makefile': (project / 'Makefile').read_text(),
-           'compiler': run(['cc', '--version'], project).splitlines()[0]}
+             for p in sorted(sources)}
+    key = {'files': files, 'commands': commands, 'makefile': (project / makefile).read_text(),
+           'compiler': run([next(iter(commands.values()))[0], '--version'], project).splitlines()[0]}
     actual, reused, refreshed = {}, [], []
     for target, argv in commands.items():
         if old and old['key'] == key and target in old['actual']:
@@ -67,11 +71,11 @@ def scan(project, old=None):
                                      for path in paths})
             refreshed.append(target)
     findings = []
-    for target in TARGETS:
+    for target in targets:
         for kind, paths in (('MISSING', set(actual[target]) - set(declared[target])),
                             ('REDUNDANT', set(declared[target]) - set(actual[target]))):
             findings.extend({'type': kind, 'target': target, 'dependency': path} for path in sorted(paths))
-    return {'schema_version': 'e8e10-1', 'profile': 'FZY_GCC_MAKE_DATABASE',
+    return {'schema_version': 'e8e10-1', 'profile': profile,
             'commit': run(['git', 'rev-parse', 'HEAD'], project).strip(),
             'key': key, 'actual': actual, 'declared': declared, 'findings': findings,
             'reused': reused, 'refreshed': refreshed, 'elapsed_s': time.perf_counter() - started}

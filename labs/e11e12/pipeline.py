@@ -61,7 +61,14 @@ def command(argv, cwd, log):
 def snapshot(repo, revision, dest, logs, profile='teaching'):
     sha = command(['git','rev-parse','--verify',revision+'^{commit}'], repo, logs/(dest.name+'-resolve.log'))
     command(['git','clone','--no-hardlinks','--no-checkout',str(repo),str(dest)], repo, logs/(dest.name+'-clone.log'))
+    if profile == 'lua-a11':
+        from lua_profile import SUBDIR
+        command(['git','sparse-checkout','set','--no-cone','/'+SUBDIR+'/'], dest, logs/(dest.name+'-sparse.log'))
     command(['git','checkout','--detach',sha], dest, logs/(dest.name+'-checkout.log'))
+    if profile == 'lua-a11':
+        from lua_profile import targets
+        targets(dest/SUBDIR)
+        return sha
     if profile == 'fzy':
         from fzy_profile import check_project
         check_project(dest)
@@ -74,7 +81,11 @@ def snapshot(repo, revision, dest, logs, profile='teaching'):
 
 def full(project, folder, profile='teaching'):
     from buildchecker.fullcheck import full_check
-    report = full_check(project, folder, build_command='make fzy' if profile == 'fzy' else 'make app')
+    if profile == 'lua-a11':
+        from lua_profile import targets
+        report = full_check(project, folder, build_command='make ' + ' '.join(targets(project)), timeout=600)
+    else:
+        report = full_check(project, folder, build_command='make fzy' if profile == 'fzy' else 'make app')
     if report.get('status') != 'SUCCEEDED':
         raise Failure('FULL_CHECK_FAILED', str(report.get('error', report.get('error_code'))))
     return report
@@ -102,10 +113,11 @@ def execute(request, out, job_id=None):
         if mode not in ('e11-a','e11-b','e12'):
             raise Failure('INVALID_REQUEST','Unknown mode')
         profile=request.get('profile','teaching')
-        if profile not in ('teaching','fzy'):
+        if profile not in ('teaching','fzy','lua-a11'):
             raise Failure('UNSUPPORTED_PROJECT','Unknown project profile')
         scan_project, patch_project, validate_project = scan, patch, validate
         object_targets = ('main.o','helper.o')
+        makefile = 'Makefile'
         if profile == 'fzy':
             import fzy_profile
             scan_project, patch_project, validate_project = fzy_profile.scan, fzy_profile.patch, fzy_profile.validate
@@ -117,11 +129,21 @@ def execute(request, out, job_id=None):
         base=out/'base-project'; target=out/'target-project'
         base_sha=snapshot(repo,request['base'],base,out/'logs',profile)
         target_sha=snapshot(repo,request['target'],target,out/'logs',profile)
+        if profile == 'lua-a11':
+            import lua_profile
+            base, target = base/lua_profile.SUBDIR, target/lua_profile.SUBDIR
+            object_targets = lua_profile.targets(target)
+            if lua_profile.targets(base) != object_targets:
+                raise Failure('UNSUPPORTED_PROJECT','Lua archive membership changed')
+            scan_project, patch_project, validate_project = lua_profile.scan, lua_profile.patch, lua_profile.validate
+            makefile = 'makefile'
         result.update(base_commit=base_sha,target_commit=target_sha)
         if mode in ('e11-b','e12'):
             from draft.autobuild import auto_build
             candidate=Path(request['candidate']).resolve()
             draft_project=fzy_profile.prepare_draft(target,out) if profile == 'fzy' else target
+            if profile == 'lua-a11':
+                draft_project=lua_profile.prepare_draft(target,out)
             draft=auto_build(draft_project,candidate,out/'draft-build',request.get('expected_output','1'),timeout=request.get('build_timeout',600))
             if draft['status']!='SUCCEEDED':
                 raise Failure('DRAFT_FAILED',draft.get('error','Inspect draft-build logs'))
@@ -156,7 +178,7 @@ def execute(request, out, job_id=None):
         if mode in ('e11-b','e12'):
             reference=result['stages'][-1]['artifact']
             current=repair_input(out/(md_envelope['kind']+'.json'),reference['sha256'],mode,target_sha,job_id,trace_id)
-            before=(target/'Makefile').read_bytes()
+            before=(target/makefile).read_bytes()
             diff,edits=patch_project(target,current)
             if not diff:
                 raise Failure('NO_MISSING_DEPENDENCY','No MD to repair')
@@ -168,9 +190,9 @@ def execute(request, out, job_id=None):
                 raise Failure('REPAIR_REJECTED',str(verdict))
             final=full(target,out/'final-full',profile)
             if any(f['type']=='MISSING' for f in final['findings']):
-                (target/'Makefile').write_bytes(before)
+                (target/makefile).write_bytes(before)
                 raise Failure('RECHECK_FAILED','MD remains; working-copy declaration restored')
-            stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'patched_makefile_sha256':hashlib.sha256((target/'Makefile').read_bytes()).hexdigest()},[out/'validation/validation.json',out/'final-full/findings.json'])
+            stage('recheck',target_sha,{'validation':verdict,'findings':final['findings'],'patched_makefile_sha256':hashlib.sha256((target/makefile).read_bytes()).hexdigest()},[out/'validation/validation.json',out/'final-full/findings.json'])
         result['status']='SUCCEEDED'
     except (Failure,ValueError,OSError,KeyError,subprocess.TimeoutExpired) as exc:
         result.update(status='TIMED_OUT' if isinstance(exc,subprocess.TimeoutExpired) else 'FAILED',error={'code':getattr(exc,'code','EXECUTION_FAILED'),'message':str(exc)})
