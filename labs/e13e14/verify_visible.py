@@ -69,7 +69,8 @@ def execute(request_path,out):
              'labs/e13e14/fault_probes.py','--request',container_path(request_path),'--out',container_path(out/'c5-rollback')]
     with (out/'c5-console.txt').open('w') as stream:
         subprocess.run(command,stdout=stream,stderr=subprocess.STDOUT,check=True)
-    receipt={'executor':'241276007 (B11)','profile':r.get('profile','teaching'),'base':r['base'],'target':r['target'],
+    executor=os.environ.get('E13_EXECUTOR','241276007 (B11)')
+    receipt={'executor':executor,'profile':r.get('profile','teaching'),'base':r['base'],'target':r['target'],
              'C1':{'status':'PASS_B11_ROLE_REHEARSAL','a_role_job':a['job_id'],'b_job':b['job_id'],'source_report':handoff['source_report']},
              'C2':{'status':'PASS','job':c2['job_id'],'code':c2['error']['code']},
              'C3':{'status':'PASS','job':c3['job_id'],'code':c3['error']['code'],'original_sha256':digest,'modified_sha256':hashlib.sha256(modified.read_bytes()).hexdigest()},
