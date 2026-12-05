@@ -1,0 +1,127 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-f0bcdce97bb340eb95162628c4b1245d",
+  "trace_id": "trace-ad85d27260e348f28ad0e829444240cd",
+  "kind": "draft",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "detector": "DRAFT_TEACHING_REPLAY",
+    "trace_id": "e6-b-ca8398dff4d8474290e3b4d4813ea1e7",
+    "candidate_source": "Manual model response replay; no model/API call in this command",
+    "candidate_sha256": "4a1767ff6a9eb28d67d70ec86e4dc27f7a06cc7aa955254a384b2edd8c5b0e23",
+    "attempts": [
+      {
+        "iteration": 1,
+        "tag": "e6-draft-replay:ca8398dff4d8474290e3b4d4813ea1e7-1",
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "-f",
+          "/course/work/e13-review-241250110/fzy-visible/b-handoff/draft-build/iter-01/Dockerfile",
+          "-t",
+          "e6-draft-replay:ca8398dff4d8474290e3b4d4813ea1e7-1",
+          "/course/work/e13-review-241250110/fzy-visible/b-handoff/draft-build/project"
+        ],
+        "build_exit_code": 1,
+        "failure_class": "MISSING_MAKE"
+      },
+      {
+        "iteration": 2,
+        "tag": "e6-draft-replay:ca8398dff4d8474290e3b4d4813ea1e7-2",
+        "command": [
+          "docker",
+          "build",
+          "--progress=plain",
+          "-f",
+          "/course/work/e13-review-241250110/fzy-visible/b-handoff/draft-build/iter-02/Dockerfile",
+          "-t",
+          "e6-draft-replay:ca8398dff4d8474290e3b4d4813ea1e7-2",
+          "/course/work/e13-review-241250110/fzy-visible/b-handoff/draft-build/project"
+        ],
+        "build_exit_code": 0,
+        "image_id": "sha256:f99d77eec6a3501bdcd30550637051e01a1451c64f94b2f22203e8a2e433514d"
+      }
+    ],
+    "input_sha256": {
+      ".clang-format": "267a0d6c0f09eb2f4df21626b942770cd196e88c25fc7be6dcb734705d53634f",
+      ".github/workflows/test.yml": "1669644e50f7c8725567d8612c4063035823f9ec219fafbba1709d7bdc1e35d9",
+      ".gitignore": "a707a85bdaa91290e6916257b31c63f4f1e4cbf2b8b6a3419abd921c6719a902",
+      ".travis.yml": "e9775453ea9cac01c27828a338e1d4935535e539b10fba5b10349bf73ff30cc6",
+      "ALGORITHM.md": "9574111df28edb71ca5601242afecbf4482a5691d5882206ad86bc5e0cadabf6",
+      "CHANGELOG.md": "f4daeb460394ba6f7c97360afffe60c46f89e77b7b34d74b89969d7f200b3666",
+      "Dockerfile.broken": "961a5edada9867adcf4359f4d9d989a5905983df5a6ccd6f81a9eb29f85929cd",
+      "LICENSE": "4f13fd12e890f80db67d2cc489b5f982e7713434c2ed3987b7e6ad05211a79b2",
+      "Makefile": "f42a5c6658dc04915b0ed73eeafba273db6d6a4f4bb952637ec5ca81fd66e885",
+      "README.md": "509d5e3d5089b9df7aad3f092401163f91de5192e3fb2b494f40631b590fa9e1",
+      "contrib/fzy-dvtm": "23aa804ce4a23b94ae5b2c38a0c3c902c507e1858b7788aa33baa037a702f101",
+      "contrib/fzy-tmux": "9d3da02a3e97bad30eeced50afe50fccafd1ccc660fccc169e6ab42a52b2c4db",
+      "deps/greatest/greatest.h": "4ecd1c1c1b1d2cd7f0c8b0c9d87f92030b9ef7910da3a8197076b17d13076940",
+      "deps/greatest/package.json": "e909dae0a0ff00d97248a6bb1de0a27712a0229e34ba1f950243761dd3cba2c6",
+      "deps/theft/.gitignore": "92c35ba574e601eed3b2769dd3f7d736773ad01719b0b51025906672f217ff8c",
+      "deps/theft/LICENSE": "f9c50832c0c349b16feb0399ddc8405ecdf3de2827acca65ea6992e22d5b1381",
+      "deps/theft/theft.c": "76f88d752a71fc98121dfd3d6be3625da94ae61edcc4c4386177918bfa4b4fd2",
+      "deps/theft/theft.h": "ea07a4293297a54e1affa302bbd0d4eb12cb32e54ab00405fb2ec1926ebfc16d",
+      "deps/theft/theft_bloom.c": "6cd5f61b02c1fb607e96aa8b2328bfe098cb6ac3fa16b44b8e2c170c2fff964b",
+      "deps/theft/theft_bloom.h": "945b2841dfe95bccdb3742e0c7c6f7d41d3dd6a8d654a075a04933c6e01aa444",
+      "deps/theft/theft_hash.c": "be8bc2dd729791c037e81aaf95433a34426080658d47965e74b574541c3b686b",
+      "deps/theft/theft_mt.c": "355aa50897f68cb8be69cb5903a9fb53c8c48acb5ba932a870399f16917f1071",
+      "deps/theft/theft_mt.h": "b57abd1752f337947aeb9da9b2bb9d21e78ba899771d0d207412737cc9a63638",
+      "deps/theft/theft_types.h": "7f2f99595912f41c53f88b055cfb877547827ca4cf439bb5ad351071c03f1eac",
+      "deps/theft/theft_types_internal.h": "6935f453f3c2eaf0dad844d1a897b1d372a600e5b84ab3f154e7207eb03fb7ff",
+      "fzy.1": "a31fc2dcfc8c9d66b0adf3cb1b736256d383a8b5b1ed3d9dd3640e36473282ba",
+      "src/bonus.h": "8b9ae66b520ea006d0868005f47391a6e2930d1d95148e9471d684ec2803f2f5",
+      "src/choices.c": "44366ecbe1032113b4fa3b01e4418fe7475cc883d253e43401be7b0e9b66019d",
+      "src/choices.h": "8b8b60f8efff71ea6fd2b12286e70c0b75b612e878d883e451079ee4e9631707",
+      "src/config.def.h": "af16259d66d7a48bf6661519763ee28af8a1433c97d80de80c13a7c737df96ab",
+      "src/fzy.c": "12ea51b7d92071414bb29700351458cead5a442d511a83bdcf376c739359b85e",
+      "src/match.c": "6c5fee41395f12bb5d18c3f637a8b20c919e9775f587ed5976367c361e915913",
+      "src/match.h": "615344473216fc43896551c162e165924224dbf82ff1458d80e70729cc60758c",
+      "src/options.c": "6c0781a12442c49023356b338fede8a543a80cf1cd50fa71511df01b7f52e306",
+      "src/options.h": "664f8eeeeeadbfdc79df408c6bc476848b7e9b19d589f68c38d90f1cf1d0f429",
+      "src/tty.c": "62b244e7ac6c31645c163f07300f843b91b58f24e9c3b1581c08c55551ce74ca",
+      "src/tty.h": "96c673f7e3d7ba2bbc0f9cb5ebb173730079dbf1a4579ec46f38f32e3012ca53",
+      "src/tty_interface.c": "48523cdfb0a9524e56c678e8beece36bea2ff897607f5774a7d38af05d663952",
+      "src/tty_interface.h": "accc253b62d46d9caeaa76448704cdb59b67b3da85dda0adc7c259f82f471f5b",
+      "test/acceptance/Gemfile": "2d7a9140c9e1026f9c74d791befba53f6454f42583e3b46d90d416098f90da51",
+      "test/acceptance/Gemfile.lock": "62b2635f567a73ea1d579297ed737ae6fdd85dbe55f807334d42a4e6f305efc7",
+      "test/acceptance/acceptance_test.rb": "4ea6d51189749f89e583a7ad97edd881795e144206ceae49559478487486134e",
+      "test/fzytest.c": "6b62d786f02a69c4912e762ddd4b7f90962f5db18cd613a67f461762e249ebd9",
+      "test/test_choices.c": "8fbe05d66662840b42be7656449eec50c40e3ec72b8630e1d95dfbcbc81569a7",
+      "test/test_match.c": "68f3ba2b29e4e61491da637d3b927bdc0cdd60eee6c613ed2eb240d062a169e6",
+      "test/test_properties.c": "0f7b9edffe5cfaf0d1a1978810155d70c7ccbe568a4f6323412a7b60342f28be"
+    },
+    "verification": {
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "--network",
+        "none",
+        "--cpus",
+        "1",
+        "--memory",
+        "128m",
+        "--pids-limit",
+        "64",
+        "--cidfile",
+        "/course/work/e13-review-241250110/fzy-visible/b-handoff/draft-build/verify-container-id.txt",
+        "sha256:f99d77eec6a3501bdcd30550637051e01a1451c64f94b2f22203e8a2e433514d"
+      ],
+      "exit_code": 0,
+      "expected_output": "alpha",
+      "actual_output": "alpha\n",
+      "output_matches": true
+    },
+    "elapsed_ms": 4508
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-f0bcdce97bb340eb95162628c4b1245d/draft-build/result.json",
+      "sha256": "cf288d241cfe2acf5450b1e5b03d61e9928023b4194d39c03c3de15d0254ea74",
+      "bytes": 6292
+    }
+  ]
+}

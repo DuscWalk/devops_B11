@@ -1,0 +1,41 @@
+{
+  "executor": "241250110 (B11)",
+  "profile": "lua-a11",
+  "base": "f01c405b6d46400925b35c5ace7759d27ece44f3",
+  "target": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "C1": {
+    "status": "PASS_B11_ROLE_REHEARSAL",
+    "a_role_job": "job-d5c12921467742eda2ffd577d23a30e6",
+    "b_job": "job-a769fb2cffa54cbab872345ca115356e",
+    "source_report": {
+      "job_id": "job-d5c12921467742eda2ffd577d23a30e6",
+      "trace_id": "trace-ef6e2069151d40f98d57b3ab564f6bae",
+      "uri": "artifact://job-d5c12921467742eda2ffd577d23a30e6/incremental-check.json",
+      "sha256": "8802ffbf32404c0d80222de8baf3597e15cc6bdd1b53a31ff454384efa1677d2"
+    }
+  },
+  "C2": {
+    "status": "PASS",
+    "job": "job-bb592498e9ef4cfda4ef671dc8d592ba",
+    "code": "STALE_REPORT"
+  },
+  "C3": {
+    "status": "PASS",
+    "job": "job-2a12d77645e840278bb9c0632011062d",
+    "code": "ARTIFACT_HASH_MISMATCH",
+    "original_sha256": "0e401ef1ce4e36953b253eb769ed22fff866d238d907c597d1541470caa24271",
+    "modified_sha256": "e31b7ea53ebb4824f60a0cf6d96ffb0be45d8e33c12bc8d1afb48cf584136cc3"
+  },
+  "C5": {
+    "status": "PASS",
+    "evidence": "c5-rollback/receipt.json"
+  },
+  "C7": {
+    "status": "PASS",
+    "failed_job": "job-2a12d77645e840278bb9c0632011062d",
+    "success_job": "job-a769fb2cffa54cbab872345ca115356e",
+    "artifacts_checked": 895
+  },
+  "independent_A11_result": "见A组提交；此脚本没有执行 A11 本人独立对测",
+  "teacher_hidden": "未提供"
+}
