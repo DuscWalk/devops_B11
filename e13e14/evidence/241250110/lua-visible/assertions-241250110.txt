@@ -1,0 +1,2 @@
+ASSERT_REPAIR_OK profile=lua b_job=job-a769fb2cffa54cbab872345ca115356e a_job=job-d5c12921467742eda2ffd577d23a30e6 stages=['draft', 'fixed-md', 'repair', 'recheck'] artifacts_checked=895
+  c2=STALE_REPORT c3=ARTIFACT_HASH_MISMATCH c5_accepted=False c5_source_unchanged=True

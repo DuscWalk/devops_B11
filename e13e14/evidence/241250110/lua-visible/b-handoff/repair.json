@@ -1,0 +1,35 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-a769fb2cffa54cbab872345ca115356e",
+  "trace_id": "trace-2abe00eb4bbf42169d30bfefb7460203",
+  "kind": "repair",
+  "commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "status": "SUCCEEDED",
+  "data": {
+    "edits": [
+      {
+        "target": "lauxlib.o",
+        "dependency": "lbuild.h",
+        "style": "direct"
+      }
+    ],
+    "input_report": {
+      "uri": "artifact://job-a769fb2cffa54cbab872345ca115356e/fixed-md.json",
+      "sha256": "72bc9cf8d2dabfb9e283c978c69ca788e124247f78fe345026ab169478d80dcd",
+      "bytes": 67955
+    }
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-a769fb2cffa54cbab872345ca115356e/candidate.patch",
+      "sha256": "fbc71d9f5698249a1ce037b3027d6f3ecb720b5dd903672cd3d94949ddbe41c8",
+      "bytes": 558
+    },
+    {
+      "uri": "artifact://job-a769fb2cffa54cbab872345ca115356e/repair-plan.json",
+      "sha256": "7334f62a9270e75fd7dabb5cdfbf851ffe2a998c5807578a1299473a7c6860bf",
+      "bytes": 91
+    }
+  ],
+  "execution_image_id": "sha256:c4157d66ee1d8d3b229399ba946863961edfc63ce916790650600c6e38a8949c"
+}

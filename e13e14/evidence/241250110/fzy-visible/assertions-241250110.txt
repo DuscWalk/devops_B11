@@ -1,0 +1,2 @@
+ASSERT_REPAIR_OK profile=fzy b_job=job-f0bcdce97bb340eb95162628c4b1245d a_job=job-ce48cdebfcdd49098fdb87c57cf9b066 stages=['draft', 'fixed-md', 'repair', 'recheck'] artifacts_checked=367
+  c2=STALE_REPORT c3=ARTIFACT_HASH_MISMATCH c5_accepted=False c5_source_unchanged=True

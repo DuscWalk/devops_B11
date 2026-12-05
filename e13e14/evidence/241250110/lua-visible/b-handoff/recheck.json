@@ -1,0 +1,972 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-a769fb2cffa54cbab872345ca115356e",
+  "trace_id": "trace-2abe00eb4bbf42169d30bfefb7460203",
+  "kind": "recheck",
+  "commit": "51e7ef3ad8bf37a1a40f741e4e09f226b67aec0b",
+  "status": "SUCCEEDED",
+  "data": {
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "before": true,
+        "after": true
+      },
+      "stamp_probe": {
+        "before": {
+          "clean": "STAMP-1",
+          "incremental": "STAMP-1",
+          "object_before": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8",
+          "object_after": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8"
+        },
+        "after": {
+          "clean": "STAMP-1",
+          "incremental": "STAMP-2",
+          "object_before": "a08b8bc4132073fb8d324d3c93eacd88f3e304a1b47c6a83f359c96244af05d8",
+          "object_after": "b478784fbbd2ff9d0b53d86060a237f7eec7272414e0e7e9f0800aec5087f481"
+        }
+      },
+      "source_unchanged": false
+    },
+    "findings": [
+      {
+        "type": "REDUNDANT",
+        "target": "lapi.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 945,
+            "declaration": "lapi.o: lapi.c makefile ltests.h lapi.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h ldebug.h ldo.h lfunc.h lgc.h lstring.h ltable.h lundump.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lapi.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 945,
+            "declaration": "lapi.o: lapi.c makefile ltests.h lapi.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h ldebug.h ldo.h lfunc.h lgc.h lstring.h ltable.h lundump.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lauxlib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1615,
+            "declaration": "lauxlib.o: lauxlib.c makefile ltests.h lbuild.h lauxlib.c lprefix.h lua.h luaconf.h lauxlib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lauxlib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1615,
+            "declaration": "lauxlib.o: lauxlib.c makefile ltests.h lbuild.h lauxlib.c lprefix.h lua.h luaconf.h lauxlib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lbaselib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1813,
+            "declaration": "lbaselib.o: lbaselib.c makefile ltests.h lbaselib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lbaselib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1813,
+            "declaration": "lbaselib.o: lbaselib.c makefile ltests.h lbaselib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lcode.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1908,
+            "declaration": "lcode.o: lcode.c makefile ltests.h lcode.c lprefix.h lua.h luaconf.h lcode.h llex.h lobject.h llimits.h lzio.h lmem.h lopcodes.h lparser.h ldebug.h lstate.h ltm.h ldo.h lgc.h lstring.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lcode.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1908,
+            "declaration": "lcode.o: lcode.c makefile ltests.h lcode.c lprefix.h lua.h luaconf.h lcode.h llex.h lobject.h llimits.h lzio.h lmem.h lopcodes.h lparser.h ldebug.h lstate.h ltm.h ldo.h lgc.h lstring.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lcorolib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 817,
+            "declaration": "lcorolib.o: lcorolib.c makefile ltests.h lcorolib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lcorolib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 817,
+            "declaration": "lcorolib.o: lcorolib.c makefile ltests.h lcorolib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lctype.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2163,
+            "declaration": "lctype.o: lctype.c makefile ltests.h lctype.c lprefix.h lctype.h lua.h luaconf.h llimits.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lctype.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2163,
+            "declaration": "lctype.o: lctype.c makefile ltests.h lctype.c lprefix.h lctype.h lua.h luaconf.h llimits.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldblib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1192,
+            "declaration": "ldblib.o: ldblib.c makefile ltests.h ldblib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldblib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1192,
+            "declaration": "ldblib.o: ldblib.c makefile ltests.h ldblib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldebug.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 751,
+            "declaration": "ldebug.o: ldebug.c makefile ltests.h ldebug.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h lcode.h llex.h lopcodes.h lparser.h ldebug.h ldo.h lfunc.h lstring.h lgc.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldebug.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 751,
+            "declaration": "ldebug.o: ldebug.c makefile ltests.h ldebug.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h lcode.h llex.h lopcodes.h lparser.h ldebug.h ldo.h lfunc.h lstring.h lgc.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldo.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1412,
+            "declaration": "ldo.o: ldo.c makefile ltests.h ldo.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h ldebug.h ldo.h lfunc.h lgc.h lopcodes.h lparser.h lstring.h ltable.h lundump.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldo.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1412,
+            "declaration": "ldo.o: ldo.c makefile ltests.h ldo.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h ldebug.h ldo.h lfunc.h lgc.h lopcodes.h lparser.h lstring.h ltable.h lundump.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldump.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2626,
+            "declaration": "ldump.o: ldump.c makefile ltests.h ldump.c lprefix.h lua.h luaconf.h lobject.h llimits.h lstate.h ltm.h lzio.h lmem.h lundump.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ldump.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2626,
+            "declaration": "ldump.o: ldump.c makefile ltests.h ldump.c lprefix.h lua.h luaconf.h lobject.h llimits.h lstate.h ltm.h lzio.h lmem.h lundump.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lfunc.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1723,
+            "declaration": "lfunc.o: lfunc.c makefile ltests.h lfunc.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lgc.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lfunc.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1723,
+            "declaration": "lfunc.o: lfunc.c makefile ltests.h lfunc.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lgc.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lgc.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 635,
+            "declaration": "lgc.o: lgc.c makefile ltests.h lgc.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lgc.h lstring.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lgc.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 635,
+            "declaration": "lgc.o: lgc.c makefile ltests.h lgc.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lgc.h lstring.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "linit.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1359,
+            "declaration": "linit.o: linit.c makefile ltests.h linit.c lprefix.h lua.h luaconf.h lualib.h lauxlib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "linit.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1359,
+            "declaration": "linit.o: linit.c makefile ltests.h linit.c lprefix.h lua.h luaconf.h lualib.h lauxlib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "liolib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1034,
+            "declaration": "liolib.o: liolib.c makefile ltests.h liolib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "liolib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1034,
+            "declaration": "liolib.o: liolib.c makefile ltests.h liolib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "llex.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2576,
+            "declaration": "llex.o: llex.c makefile ltests.h llex.c lprefix.h lua.h luaconf.h lctype.h llimits.h ldebug.h lstate.h lobject.h ltm.h lzio.h lmem.h ldo.h lgc.h llex.h lparser.h lstring.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "llex.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2576,
+            "declaration": "llex.o: llex.c makefile ltests.h llex.c lprefix.h lua.h luaconf.h lctype.h llimits.h ldebug.h lstate.h lobject.h ltm.h lzio.h lmem.h ldo.h lgc.h llex.h lparser.h lstring.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lmathlib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1251,
+            "declaration": "lmathlib.o: lmathlib.c makefile ltests.h lmathlib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lmathlib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1251,
+            "declaration": "lmathlib.o: lmathlib.c makefile ltests.h lmathlib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lmem.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 789,
+            "declaration": "lmem.o: lmem.c makefile ltests.h lmem.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lgc.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lmem.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 789,
+            "declaration": "lmem.o: lmem.c makefile ltests.h lmem.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lgc.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "loadlib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1959,
+            "declaration": "loadlib.o: loadlib.c makefile ltests.h loadlib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "loadlib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1959,
+            "declaration": "loadlib.o: loadlib.c makefile ltests.h loadlib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lobject.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 868,
+            "declaration": "lobject.o: lobject.c makefile ltests.h lobject.c lprefix.h lua.h luaconf.h lctype.h llimits.h ldebug.h lstate.h lobject.h ltm.h lzio.h lmem.h ldo.h lstring.h lgc.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lobject.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 868,
+            "declaration": "lobject.o: lobject.c makefile ltests.h lobject.c lprefix.h lua.h luaconf.h lctype.h llimits.h ldebug.h lstate.h lobject.h ltm.h lzio.h lmem.h ldo.h lstring.h lgc.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lopcodes.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1661,
+            "declaration": "lopcodes.o: lopcodes.c makefile ltests.h lopcodes.c lprefix.h lopcodes.h llimits.h lua.h luaconf.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lopcodes.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1661,
+            "declaration": "lopcodes.o: lopcodes.c makefile ltests.h lopcodes.c lprefix.h lopcodes.h llimits.h lua.h luaconf.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "loslib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1136,
+            "declaration": "loslib.o: loslib.c makefile ltests.h loslib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "loslib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1136,
+            "declaration": "loslib.o: loslib.c makefile ltests.h loslib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lparser.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1751,
+            "declaration": "lparser.o: lparser.c makefile ltests.h lparser.c lprefix.h lua.h luaconf.h lcode.h llex.h lobject.h llimits.h lzio.h lmem.h lopcodes.h lparser.h ldebug.h lstate.h ltm.h ldo.h lfunc.h lstring.h lgc.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lparser.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1751,
+            "declaration": "lparser.o: lparser.c makefile ltests.h lparser.c lprefix.h lua.h luaconf.h lcode.h llex.h lobject.h llimits.h lzio.h lmem.h lopcodes.h lparser.h ldebug.h lstate.h ltm.h ldo.h lfunc.h lstring.h lgc.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lstate.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2383,
+            "declaration": "lstate.o: lstate.c makefile ltests.h lstate.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h ldebug.h ldo.h lfunc.h lgc.h llex.h lstring.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lstate.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2383,
+            "declaration": "lstate.o: lstate.c makefile ltests.h lstate.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h ldebug.h ldo.h lfunc.h lgc.h llex.h lstring.h ltable.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lstring.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2240,
+            "declaration": "lstring.o: lstring.c makefile ltests.h lstring.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lstring.h lgc.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lstring.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2240,
+            "declaration": "lstring.o: lstring.c makefile ltests.h lstring.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lstring.h lgc.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lstrlib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1849,
+            "declaration": "lstrlib.o: lstrlib.c makefile ltests.h lstrlib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lstrlib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1849,
+            "declaration": "lstrlib.o: lstrlib.c makefile ltests.h lstrlib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltable.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2285,
+            "declaration": "ltable.o: ltable.c makefile ltests.h ltable.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lgc.h lstring.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltable.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2285,
+            "declaration": "ltable.o: ltable.c makefile ltests.h ltable.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lgc.h lstring.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltablib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2420,
+            "declaration": "ltablib.o: ltablib.c makefile ltests.h ltablib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltablib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2420,
+            "declaration": "ltablib.o: ltablib.c makefile ltests.h ltablib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltests.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2485,
+            "declaration": "ltests.o: ltests.c makefile ltests.h ltests.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h lauxlib.h lcode.h llex.h lopcodes.h lparser.h lctype.h ldebug.h ldo.h lfunc.h lopnames.h lstring.h lgc.h ltable.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltests.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2485,
+            "declaration": "ltests.o: ltests.c makefile ltests.h ltests.c lprefix.h lua.h luaconf.h lapi.h llimits.h lstate.h lobject.h ltm.h lzio.h lmem.h lauxlib.h lcode.h llex.h lopcodes.h lparser.h lctype.h ldebug.h ldo.h lfunc.h lopnames.h lstring.h lgc.h ltable.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltm.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2330,
+            "declaration": "ltm.o: ltm.c makefile ltests.h ltm.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lgc.h lstring.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "ltm.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 2330,
+            "declaration": "ltm.o: ltm.c makefile ltests.h ltm.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lgc.h lstring.h ltable.h lvm.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lundump.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 723,
+            "declaration": "lundump.o: lundump.c makefile ltests.h lundump.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lstring.h lgc.h lundump.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lundump.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 723,
+            "declaration": "lundump.o: lundump.c makefile ltests.h lundump.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lstring.h lgc.h lundump.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lutf8lib.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1482,
+            "declaration": "lutf8lib.o: lutf8lib.c makefile ltests.h lutf8lib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lutf8lib.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1482,
+            "declaration": "lutf8lib.o: lutf8lib.c makefile ltests.h lutf8lib.c lprefix.h lua.h luaconf.h lauxlib.h lualib.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lvm.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1006,
+            "declaration": "lvm.o: lvm.c makefile ltests.h lvm.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lgc.h lopcodes.h lstring.h ltable.h lvm.h ljumptab.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lvm.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1006,
+            "declaration": "lvm.o: lvm.c makefile ltests.h lvm.c lprefix.h lua.h luaconf.h ldebug.h lstate.h lobject.h llimits.h ltm.h lzio.h lmem.h ldo.h lfunc.h lgc.h lopcodes.h lstring.h ltable.h lvm.h ljumptab.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lzio.o",
+        "dependency": "ltests.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1290,
+            "declaration": "lzio.o: lzio.c makefile ltests.h lzio.c lprefix.h lua.h luaconf.h llimits.h lmem.h lstate.h lobject.h ltm.h lzio.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "lzio.o",
+        "dependency": "makefile",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1290,
+            "declaration": "lzio.o: lzio.c makefile ltests.h lzio.c lprefix.h lua.h luaconf.h llimits.h lmem.h lstate.h lobject.h ltm.h lzio.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      }
+    ],
+    "patched_makefile_sha256": "b4dfa3ffdc993eb01d3fd35d593beb6320414319227a7d3792cffb680151f241"
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-a769fb2cffa54cbab872345ca115356e/validation/validation.json",
+      "sha256": "e8762db0bcccb8ceae3c02ded7ff7a3f98b2800d6403699eeec2403b91793fa3",
+      "bytes": 653
+    },
+    {
+      "uri": "artifact://job-a769fb2cffa54cbab872345ca115356e/final-full/findings.json",
+      "sha256": "7373d64fcaf772e48eedf52e72650f0620f8dafd4d8b6e7cbaec1a953a774987",
+      "bytes": 44888
+    }
+  ],
+  "execution_image_id": "sha256:c4157d66ee1d8d3b229399ba946863961edfc63ce916790650600c6e38a8949c"
+}
