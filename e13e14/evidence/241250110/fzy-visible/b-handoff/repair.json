@@ -1,0 +1,115 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-f0bcdce97bb340eb95162628c4b1245d",
+  "trace_id": "trace-ad85d27260e348f28ad0e829444240cd",
+  "kind": "repair",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "status": "SUCCEEDED",
+  "data": {
+    "edits": [
+      {
+        "target": "src/choices.o",
+        "dependency": "src/choices.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/choices.o",
+        "dependency": "src/match.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/choices.o",
+        "dependency": "src/options.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/fzy.o",
+        "dependency": "src/choices.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/fzy.o",
+        "dependency": "src/match.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/fzy.o",
+        "dependency": "src/options.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/fzy.o",
+        "dependency": "src/tty.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/fzy.o",
+        "dependency": "src/tty_interface.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/match.o",
+        "dependency": "src/bonus.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/match.o",
+        "dependency": "src/match.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/options.o",
+        "dependency": "src/options.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/tty.o",
+        "dependency": "src/tty.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/tty_interface.o",
+        "dependency": "src/choices.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/tty_interface.o",
+        "dependency": "src/match.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/tty_interface.o",
+        "dependency": "src/options.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty.h",
+        "style": "explicit-prerequisites"
+      },
+      {
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty_interface.h",
+        "style": "explicit-prerequisites"
+      }
+    ],
+    "input_report": {
+      "uri": "artifact://job-f0bcdce97bb340eb95162628c4b1245d/fixed-md.json",
+      "sha256": "5dd11a0a31021cff33e6b7d0777a0397e92cb70187efcb616fe4952b7e6f1049",
+      "bytes": 10235
+    }
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-f0bcdce97bb340eb95162628c4b1245d/candidate.patch",
+      "sha256": "175143d88ed6d0c4ee8f573a9ebc064c69971fd748b2ddad00372f9590b61e52",
+      "bytes": 514
+    },
+    {
+      "uri": "artifact://job-f0bcdce97bb340eb95162628c4b1245d/repair-plan.json",
+      "sha256": "e53cceb0201a878288e83fc0127a80afdca1ad0fc66205f4d4deb478418c528a",
+      "bytes": 1916
+    }
+  ],
+  "execution_image_id": "sha256:f99d77eec6a3501bdcd30550637051e01a1451c64f94b2f22203e8a2e433514d"
+}

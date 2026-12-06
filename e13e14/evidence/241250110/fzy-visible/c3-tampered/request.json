@@ -1,0 +1,12 @@
+{
+  "mode": "e11-b",
+  "profile": "fzy",
+  "repo": "/course/data/fzy-real/repo",
+  "base": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+  "target": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "candidate": "/course/data/fzy-real/candidate.Dockerfile",
+  "fixed_report": "/course/data/fzy-visible/tampered.json",
+  "expected_output": "alpha",
+  "build_timeout": 600,
+  "fixed_report_sha256": "17794ebee5f54fc49111ef6b5406d17a468c5273fa57ceebeac7fe032c0224c6"
+}

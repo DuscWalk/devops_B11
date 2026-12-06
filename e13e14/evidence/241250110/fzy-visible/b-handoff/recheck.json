@@ -1,0 +1,53 @@
+{
+  "schema_version": "e11e12-1",
+  "job_id": "job-f0bcdce97bb340eb95162628c4b1245d",
+  "trace_id": "trace-ad85d27260e348f28ad0e829444240cd",
+  "kind": "recheck",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "status": "SUCCEEDED",
+  "data": {
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false
+    },
+    "findings": [
+      {
+        "type": "REDUNDANT",
+        "target": "src/choices.o",
+        "dependency": "config.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1424,
+            "declaration": "src/choices.o: src/choices.c config.h src/choices.h src/match.h src/options.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      }
+    ],
+    "patched_makefile_sha256": "6d0b6974b18e515943ab924040af20a7177e080eeb9e890f64ce6127837a40e8"
+  },
+  "artifacts": [
+    {
+      "uri": "artifact://job-f0bcdce97bb340eb95162628c4b1245d/validation/validation.json",
+      "sha256": "0aedd844e45d87669ff3c7ad42fcb15414453a14882df2fa6335997367390c37",
+      "bytes": 223
+    },
+    {
+      "uri": "artifact://job-f0bcdce97bb340eb95162628c4b1245d/final-full/findings.json",
+      "sha256": "e517624e67e6d8e8dfc19b2ba2ca000b8518afc1bda2fd6b4549f0f6695fc1ad",
+      "bytes": 5716
+    }
+  ],
+  "execution_image_id": "sha256:f99d77eec6a3501bdcd30550637051e01a1451c64f94b2f22203e8a2e433514d"
+}
