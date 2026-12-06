@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path
 import subprocess
 from orchestrate import ROOT, save
@@ -40,7 +41,7 @@ def verify_run(folder):
 
 def collect(out,runs,project):
     out.mkdir(parents=True,exist_ok=False)
-    summary={'executor':'241276007','host':'Huawei Cloud 2GB','runs':[verify_run(p) for p in runs]}
+    summary={'executor':os.environ.get('E13_EXECUTOR','241276007'),'host':'Huawei Cloud 2GB','runs':[verify_run(p) for p in runs]}
     ids=subprocess.check_output(['docker','ps','-q','--filter','label=com.docker.compose.project='+project],text=True).split()
     assert len(ids)==4
     details=json.loads(subprocess.check_output(['docker','inspect',*ids],text=True))
