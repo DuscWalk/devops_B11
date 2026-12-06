@@ -107,7 +107,10 @@ def secrets_case(request,out):
     out.mkdir(parents=True,exist_ok=False)
     box=out/'disposable-project';subprocess.run(['git','clone','--no-local','--no-checkout',str(host_path(request['repo'])),str(box)],check=True,capture_output=True)
     subprocess.run(['git','checkout','--detach',request['target']],cwd=box,check=True,capture_output=True)
-    for key,value in [('user.name','241276007'),('user.email','241276007@smail.nju.edu.cn')]:subprocess.run(['git','config',key,value],cwd=box,check=True)
+    for key in ('user.name','user.email'):
+        value=subprocess.check_output(['git','config','--local','--get',key],cwd=ROOT,text=True).strip()
+        if not value:raise ValueError('Configure your local Git identity before C6')
+        subprocess.run(['git','config',key,value],cwd=box,check=True)
     fake='sk-'+uuid.uuid4().hex
     probe=box/'隔离扫描探针.txt';probe.write_text(fake+'\n')
     subprocess.run(['git','add',probe.name],cwd=box,check=True)
