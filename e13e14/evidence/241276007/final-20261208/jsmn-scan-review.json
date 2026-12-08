@@ -1,0 +1,32 @@
+[
+  {
+    "line": 177,
+    "value": "jsmn_alloc_token(parser",
+    "sha256": "ca8ec247e7afec375b9510d2ca96a7f4555c5f22c8625e515623cd18c1bca6e9",
+    "source_line": "token = jsmn_alloc_token(parser, tokens, num_tokens);"
+  },
+  {
+    "line": 211,
+    "value": "jsmn_alloc_token(parser",
+    "sha256": "ca8ec247e7afec375b9510d2ca96a7f4555c5f22c8625e515623cd18c1bca6e9",
+    "source_line": "token = jsmn_alloc_token(parser, tokens, num_tokens);"
+  },
+  {
+    "line": 287,
+    "value": "jsmn_alloc_token(parser",
+    "sha256": "ca8ec247e7afec375b9510d2ca96a7f4555c5f22c8625e515623cd18c1bca6e9",
+    "source_line": "token = jsmn_alloc_token(parser, tokens, num_tokens);"
+  },
+  {
+    "line": 318,
+    "value": "&tokens[parser->toknext",
+    "sha256": "4d7d338f2ccc106e9199285d3ff76e7bec07a882f60e4b722bf6e79f6096a428",
+    "source_line": "token = &tokens[parser->toknext - 1];"
+  },
+  {
+    "line": 334,
+    "value": "&tokens[token->parent]",
+    "sha256": "fb385f3ca2aa7962c55d66fdc141220cb7698469d270ff74e8738a2af3ecdfcf",
+    "source_line": "token = &tokens[token->parent];"
+  }
+]

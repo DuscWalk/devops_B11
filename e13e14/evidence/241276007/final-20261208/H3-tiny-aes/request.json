@@ -1,0 +1,13 @@
+{
+  "mode": "e12",
+  "repo": "/course/data/e13-upstream-student-20261208/H3-tiny-aes/repo",
+  "base": "dc8099306d7023b7337328d718149973e7b17978",
+  "target": "5640bb69a01e64559207e9f74d15a9ae71a4d0f3",
+  "candidate": "/course/data/e13-upstream-student-20261208/H3-tiny-aes/candidate.Dockerfile",
+  "expected_output": "1",
+  "build_timeout": 600,
+  "build_command": "make app",
+  "run_command": "./app",
+  "header_file": "config.h",
+  "header_change_output": "2"
+}

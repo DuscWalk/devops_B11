@@ -1,0 +1,41 @@
+{
+  "source_repository": "git@git.nju.edu.cn:devops-group11/devops-group11.git",
+  "source_commit": "978f84b4c8d7b903b3d3906663de7a9746594668",
+  "source_path": "evidence/session-20261208/e13-matrix/C1-fzy/run",
+  "source_executor": "A11",
+  "receiver": "241276007 (B11)",
+  "cases": {
+    "C1-fzy": {
+      "job_id": "job-6eae2b2b2d5a486cbd777b289da5579a",
+      "trace_id": "trace-61b887ffc14f4624a3dc20f404cd250e",
+      "status": "SUCCEEDED",
+      "base_commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+      "target_commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+      "artifacts_verified": 486
+    },
+    "H1": {
+      "job_id": "job-c6c45615e9a34028bad0678d4a8a7bc5",
+      "trace_id": "trace-8546a76ec53d402892b7efc356e440b1",
+      "status": "SUCCEEDED",
+      "base_commit": "66a6dafcc20cea76bf017923d3db725d78407845",
+      "target_commit": "948a1d30cd758d32d45a50f788e5a95fb1d89c69",
+      "artifacts_verified": 183
+    },
+    "H2": {
+      "job_id": "job-1846926f2119441fbc6694b6a8ba780a",
+      "trace_id": "trace-a10c2a8c92014b29841f4b6a5c9a7140",
+      "status": "SUCCEEDED",
+      "base_commit": "aafc740a2cac05a74541abede93b7d59ed23b87f",
+      "target_commit": "3aadb81763c79651e4dfa99b725ba921ee2b8a39",
+      "artifacts_verified": 183
+    },
+    "H3": {
+      "job_id": "job-78aede81a4284d63be210447d29a520e",
+      "trace_id": "trace-e8421072ce4947fea161f052cb20bfbb",
+      "status": "SUCCEEDED",
+      "base_commit": "dc8099306d7023b7337328d718149973e7b17978",
+      "target_commit": "5640bb69a01e64559207e9f74d15a9ae71a4d0f3",
+      "artifacts_verified": 183
+    }
+  }
+}

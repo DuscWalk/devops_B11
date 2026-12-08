@@ -1,0 +1,18 @@
+{
+  "executor": "241276007 (B11)",
+  "A11_source": {
+    "job_id": "job-6eae2b2b2d5a486cbd777b289da5579a",
+    "trace_id": "trace-61b887ffc14f4624a3dc20f404cd250e",
+    "uri": "artifact://job-6eae2b2b2d5a486cbd777b289da5579a/incremental/incremental-check.json",
+    "sha256": "6b09917d5d7db43a83617f2e952fc4d442324961a0c96351e8bb6cda31288b36",
+    "result_sha256": "191ffdab9228c516028ca4777499b5e66a62d667c72701bab90a568419908d78",
+    "source_schema": "e14-compose-1"
+  },
+  "B11_job": "job-e1d0ed0d0de34812a6118d74480fca70",
+  "B11_trace": "trace-55c8687f2cfc42a0aab8cbfd0cbf0c41",
+  "status": "SUCCEEDED",
+  "artifacts_verified": 367,
+  "remaining_missing": 0,
+  "tampered_rejected": "ARTIFACT_HASH_MISMATCH",
+  "rejected_job": "job-dd08d76428e242cd8141a6d1f8d3c904"
+}

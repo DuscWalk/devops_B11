@@ -37,15 +37,79 @@ def checked_artifact(run_dir: Path, item: dict, job_id: str) -> Path:
     return path
 
 
+def checked_relative_artifact(run_dir: Path, item: dict) -> Path:
+    uri = item["uri"]
+    if not isinstance(uri, str) or Path(uri).is_absolute() or ".." in Path(uri).parts:
+        raise ValueError("Artifact path is outside the run")
+    path = (run_dir / uri).resolve()
+    if not path.is_relative_to(run_dir.resolve()) or not path.is_file():
+        raise ValueError("Artifact path is missing or outside the run")
+    if digest(path) != item["sha256"] or path.stat().st_size != item["bytes"]:
+        raise ValueError(f"Artifact hash or size mismatch: {path.name}")
+    return path
+
+
+def compose_handoff(run_dir: Path, result: dict, target_sha: str) -> dict:
+    """Receive A11's four-service export without rewriting its original report."""
+    manifest = {}
+    for item in result["artifacts"]:
+        path = checked_relative_artifact(run_dir, item)
+        if path in manifest:
+            raise ValueError("Duplicate artifact path")
+        manifest[path] = item
+    matches = [x for x in result["stages"] if x.get("name") == "incremental-check"]
+    if len(matches) != 1:
+        raise ValueError("Expected one incremental-check stage")
+    wrapper_path = (run_dir / "incremental-check.json").resolve()
+    wrapper_item = matches[0]["artifact"]
+    if wrapper_item["uri"] != "incremental-check.json" or wrapper_path not in manifest:
+        raise ValueError("Unexpected stage artifact path")
+    if digest(wrapper_path) != wrapper_item["sha256"]:
+        raise ValueError("Stage artifact hash mismatch")
+    wrapper = read_json(wrapper_path)
+    identity = (result["job_id"], result["trace_id"])
+    if (wrapper.get("name") != "incremental-check" or wrapper.get("status") != "SUCCEEDED"
+            or wrapper.get("commit") != target_sha
+            or (wrapper.get("job_id"), wrapper.get("trace_id")) != identity):
+        raise ValueError("Incremental stage identity or target mismatch")
+    report_path = (run_dir / "incremental/incremental-check.json").resolve()
+    if report_path not in manifest:
+        raise ValueError("Incremental report is absent from manifest")
+    response = wrapper["data"]
+    if (response.get("status") != "SUCCEEDED"
+            or not str(response.get("report", "")).endswith("/incremental/incremental-check.json")
+            or response.get("sha256") != digest(report_path)):
+        raise ValueError("Incremental response/report hash mismatch")
+    report = read_json(report_path)
+    if (report.get("schema_version") != "e11e12-1" or report.get("kind") != "incremental-check"
+            or report.get("status") != "SUCCEEDED" or report.get("commit") != target_sha
+            or report.get("data", {}).get("commit") != target_sha
+            or (report.get("job_id"), report.get("trace_id")) != identity):
+        raise ValueError("Incremental report identity or target mismatch")
+    return {
+        "schema_version": "e11e12-1", "kind": "fixed-md", "status": "SUCCEEDED",
+        "commit": target_sha, "data": report["data"],
+        "source_report": {
+            "job_id": identity[0], "trace_id": identity[1],
+            "uri": f"artifact://{identity[0]}/incremental/incremental-check.json",
+            "sha256": digest(report_path),
+            "result_sha256": digest(run_dir / "result.json"),
+            "source_schema": "e14-compose-1",
+        },
+    }
+
+
 def make_handoff(result_path: Path, target_sha: str) -> dict:
     if not re.fullmatch(r"[0-9a-f]{40}", target_sha):
         raise ValueError("Target must be a complete lowercase Git SHA")
     run_dir = result_path.resolve().parent
     result = read_json(result_path)
-    if result.get("schema_version") != "e11e12-1" or result.get("status") != "SUCCEEDED":
+    if result.get("schema_version") not in ("e11e12-1", "e14-compose-1") or result.get("status") != "SUCCEEDED":
         raise ValueError("A task did not succeed with the expected schema")
     if result.get("target_commit") != target_sha:
         raise ValueError("A task belongs to another target commit")
+    if result["schema_version"] == "e14-compose-1":
+        return compose_handoff(run_dir, result, target_sha)
     job_id, trace_id = result["job_id"], result["trace_id"]
     matches = [x for x in result["stages"] if x.get("name") == "incremental-check"]
     if len(matches) != 1:

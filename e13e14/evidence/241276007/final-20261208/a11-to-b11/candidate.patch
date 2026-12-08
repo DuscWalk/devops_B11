@@ -1,0 +1,14 @@
+--- a/Makefile
++++ b/Makefile
+@@ -55,3 +55,11 @@
+ 	rm -f config.h
+ 
+ .PHONY: test check all clean veryclean install fmt acceptance
++
++# B11 dependency repair: preserve upstream pattern recipes.
++src/choices.o: src/choices.h src/match.h src/options.h
++src/fzy.o: src/choices.h src/match.h src/options.h src/tty.h src/tty_interface.h
++src/match.o: src/bonus.h src/match.h
++src/options.o: src/options.h
++src/tty.o: src/tty.h
++src/tty_interface.o: src/choices.h src/match.h src/options.h src/tty.h src/tty_interface.h

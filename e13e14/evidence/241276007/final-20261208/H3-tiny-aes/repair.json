@@ -1,0 +1,31 @@
+{
+  "name": "repair",
+  "commit": "5640bb69a01e64559207e9f74d15a9ae71a4d0f3",
+  "job_id": "job-35e2c81ddd7a450499b14ade5691bd38",
+  "trace_id": "trace-c610de5b5e92457d82a36cf26ca0e001",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "role": "mdfixer",
+    "job_id": "job-35e2c81ddd7a450499b14ade5691bd38",
+    "trace_id": "trace-c610de5b5e92457d82a36cf26ca0e001",
+    "commit": "5640bb69a01e64559207e9f74d15a9ae71a4d0f3",
+    "patch": "/course/work/final-20261208/H3-tiny-aes/repair-work/candidate.patch",
+    "sha256": "ccd510fc4ebbd03405bf0f0e73c1624e9d5a88480de0820aebe8f781e41773b5",
+    "validation": {
+      "accepted": true,
+      "checks": {
+        "patch_applies": true,
+        "build": true,
+        "test": true,
+        "header_change": true,
+        "no_missing": true
+      },
+      "error": null,
+      "source_unchanged": false,
+      "rollback": false
+    },
+    "input_report": "/course/work/final-20261208/H3-tiny-aes/incremental/incremental-check.json",
+    "input_report_sha256": "1281861860dacde61e009e2001f4ff8678906392098ceaead2b52a9a3d73102d"
+  }
+}
