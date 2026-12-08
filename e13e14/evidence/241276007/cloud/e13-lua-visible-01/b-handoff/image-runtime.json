@@ -1,0 +1,33 @@
+{
+  "image_id": "sha256:0e94906924ea57e9173c32d4d80b6581018b72144f0e20125aa81fc2b7121281",
+  "actual_image_id": "sha256:0e94906924ea57e9173c32d4d80b6581018b72144f0e20125aa81fc2b7121281",
+  "container_id": "63c6a68cc14ee8ace51959049debe3f85b9b325e65e308ff66909aae8ccd3746",
+  "job_id": "job-cbcae1440e2b45f3b9fb0c4193a28d28",
+  "trace_id": "trace-ceb5a45d3e514d15af1279af92d0b252",
+  "network": "none",
+  "command": [
+    "create",
+    "--network",
+    "none",
+    "--cap-add",
+    "SYS_PTRACE",
+    "--user",
+    "1000:1000",
+    "-e",
+    "HOME=/tmp",
+    "-e",
+    "PYTHONPATH=/course/labs/e11e12:/course/labs/e8e10:/course/labs/e11e12/vendor:/course/labs/e11e12/environment/services/buildchecker",
+    "--mount",
+    "type=bind,source=/home/duscwalk/DevOps/lab13/e13-e14-20261203,target=/course",
+    "-w",
+    "/course",
+    "--entrypoint",
+    "python3",
+    "sha256:0e94906924ea57e9173c32d4d80b6581018b72144f0e20125aa81fc2b7121281",
+    "/course/labs/e11e12/image_runtime.py",
+    "/course/work/e13-lua-visible-01/b-handoff"
+  ],
+  "stages": "full-check, incremental-check, repair, recheck as applicable",
+  "exit_code": 0,
+  "status": "exited"
+}

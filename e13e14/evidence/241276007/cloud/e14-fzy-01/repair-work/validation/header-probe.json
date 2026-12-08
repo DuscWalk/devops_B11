@@ -1,0 +1,9 @@
+{
+  "header": "src/match.h",
+  "rebuilt": {
+    "src/choices.o": true,
+    "src/fzy.o": true,
+    "src/match.o": true,
+    "src/tty_interface.o": true
+  }
+}

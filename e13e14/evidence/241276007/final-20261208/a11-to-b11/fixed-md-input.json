@@ -1,0 +1,653 @@
+{
+  "schema_version": "e11e12-1",
+  "kind": "fixed-md",
+  "status": "SUCCEEDED",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "data": {
+    "schema_version": "e8e10-1",
+    "profile": "GCC_LOCAL_HEADERS_EXPLICIT_MAKE",
+    "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+    "key": {
+      "directives": {
+        "deps/greatest/greatest.h": [
+          "#ifndef GREATEST_H",
+          "#define GREATEST_H",
+          "#if defined(__cplusplus) && !defined(GREATEST_NO_EXTERN_CPLUSPLUS)",
+          "#endif",
+          "#define GREATEST_VERSION_MAJOR 1",
+          "#define GREATEST_VERSION_MINOR 3",
+          "#define GREATEST_VERSION_PATCH 1",
+          "#if 0",
+          "#include \"greatest.h\"",
+          "#endif",
+          "#include <stdlib.h>",
+          "#include <stdio.h>",
+          "#include <string.h>",
+          "#include <ctype.h>",
+          "#ifndef GREATEST_DEFAULT_WIDTH",
+          "#define GREATEST_DEFAULT_WIDTH 72",
+          "#endif",
+          "#ifndef GREATEST_STDOUT",
+          "#define GREATEST_STDOUT stdout",
+          "#endif",
+          "#ifndef GREATEST_USE_ABBREVS",
+          "#define GREATEST_USE_ABBREVS 1",
+          "#endif",
+          "#ifndef GREATEST_USE_LONGJMP",
+          "#define GREATEST_USE_LONGJMP 1",
+          "#endif",
+          "#ifndef GREATEST_FPRINTF",
+          "#define GREATEST_FPRINTF fprintf",
+          "#endif",
+          "#if GREATEST_USE_LONGJMP",
+          "#include <setjmp.h>",
+          "#endif",
+          "#ifndef GREATEST_USE_TIME",
+          "#define GREATEST_USE_TIME 1",
+          "#endif",
+          "#if GREATEST_USE_TIME",
+          "#include <time.h>",
+          "#endif",
+          "#ifndef GREATEST_FLOAT",
+          "#define GREATEST_FLOAT double",
+          "#define GREATEST_FLOAT_FMT \"%g\"",
+          "#endif",
+          "#if GREATEST_USE_TIME",
+          "#endif",
+          "#if GREATEST_USE_TIME",
+          "#endif",
+          "#if GREATEST_USE_LONGJMP",
+          "#endif",
+          "#if __STDC_VERSION__ >= 19901L || _MSC_VER >= 1800",
+          "#define GREATEST_VA_ARGS",
+          "#endif",
+          "#define GREATEST_SUITE(NAME) void NAME(void); void NAME(void)",
+          "#define GREATEST_SUITE_EXTERN(NAME) void NAME(void)",
+          "#define GREATEST_TEST static enum greatest_test_res",
+          "#define GREATEST_RUN_SUITE(S_NAME) greatest_run_suite(S_NAME, #S_NAME)",
+          "#define GREATEST_RUN_TEST(TEST)                                         \\",
+          "#define GREATEST_IGNORE_TEST(TEST) (void)TEST",
+          "#define GREATEST_RUN_TEST1(TEST, ENV)                                   \\",
+          "#ifdef GREATEST_VA_ARGS",
+          "#define GREATEST_RUN_TESTp(TEST, ...)                                   \\",
+          "#endif",
+          "#define GREATEST_IS_VERBOSE() ((greatest_info.verbosity) > 0)",
+          "#define GREATEST_LIST_ONLY()                                            \\",
+          "#define GREATEST_FIRST_FAIL()                                           \\",
+          "#define GREATEST_FAILURE_ABORT()                                        \\",
+          "#define GREATEST_PASS() GREATEST_PASSm(NULL)",
+          "#define GREATEST_FAIL() GREATEST_FAILm(NULL)",
+          "#define GREATEST_SKIP() GREATEST_SKIPm(NULL)",
+          "#define GREATEST_ASSERT(COND)                                           \\",
+          "#define GREATEST_ASSERT_OR_LONGJMP(COND)                                \\",
+          "#define GREATEST_ASSERT_FALSE(COND)                                     \\",
+          "#define GREATEST_ASSERT_EQ(EXP, GOT)                                    \\",
+          "#define GREATEST_ASSERT_EQ_FMT(EXP, GOT, FMT)                           \\",
+          "#define GREATEST_ASSERT_IN_RANGE(EXP, GOT, TOL)                         \\",
+          "#define GREATEST_ASSERT_EQUAL_T(EXP, GOT, TYPE_INFO, UDATA)             \\",
+          "#define GREATEST_ASSERT_STR_EQ(EXP, GOT)                                \\",
+          "#define GREATEST_ASSERT_STRN_EQ(EXP, GOT, SIZE)                         \\",
+          "#define GREATEST_ASSERT_MEM_EQ(EXP, GOT, SIZE)                          \\",
+          "#define GREATEST_ASSERT_ENUM_EQ(EXP, GOT, ENUM_STR)                     \\",
+          "#define GREATEST_ASSERTm(MSG, COND)                                     \\",
+          "#define GREATEST_ASSERT_OR_LONGJMPm(MSG, COND)                          \\",
+          "#define GREATEST_ASSERT_FALSEm(MSG, COND)                               \\",
+          "#define GREATEST_ASSERT_EQm(MSG, EXP, GOT)                              \\",
+          "#define GREATEST_ASSERT_EQ_FMTm(MSG, EXP, GOT, FMT)                     \\",
+          "#define GREATEST_ASSERT_ENUM_EQm(MSG, EXP, GOT, ENUM_STR)               \\",
+          "#define GREATEST_ASSERT_IN_RANGEm(MSG, EXP, GOT, TOL)                   \\",
+          "#define GREATEST_ASSERT_STR_EQm(MSG, EXP, GOT)                          \\",
+          "#define GREATEST_ASSERT_STRN_EQm(MSG, EXP, GOT, SIZE)                   \\",
+          "#define GREATEST_ASSERT_MEM_EQm(MSG, EXP, GOT, SIZE)                    \\",
+          "#define GREATEST_ASSERT_EQUAL_Tm(MSG, EXP, GOT, TYPE_INFO, UDATA)       \\",
+          "#define GREATEST_PASSm(MSG)                                             \\",
+          "#define GREATEST_FAILm(MSG)                                             \\",
+          "#if GREATEST_USE_LONGJMP",
+          "#define GREATEST_FAIL_WITH_LONGJMP() GREATEST_FAIL_WITH_LONGJMPm(NULL)",
+          "#define GREATEST_FAIL_WITH_LONGJMPm(MSG)                                \\",
+          "#endif",
+          "#define GREATEST_SKIPm(MSG)                                             \\",
+          "#define GREATEST_CHECK_CALL(RES)                                        \\",
+          "#if GREATEST_USE_TIME",
+          "#define GREATEST_SET_TIME(NAME)                                         \\",
+          "#define GREATEST_CLOCK_DIFF(C1, C2)                                     \\",
+          "#else",
+          "#define GREATEST_SET_TIME(UNUSED)",
+          "#define GREATEST_CLOCK_DIFF(UNUSED1, UNUSED2)",
+          "#endif",
+          "#if GREATEST_USE_LONGJMP",
+          "#define GREATEST_SAVE_CONTEXT()                                         \\",
+          "#else",
+          "#define GREATEST_SAVE_CONTEXT()                                         \\",
+          "#endif",
+          "#define GREATEST_SHUFFLE_SUITES(SD, BODY) GREATEST_SHUFFLE(0, SD, BODY)",
+          "#define GREATEST_SHUFFLE_TESTS(SD, BODY) GREATEST_SHUFFLE(1, SD, BODY)",
+          "#define GREATEST_SHUFFLE(ID, SD, BODY)                                  \\",
+          "#define GREATEST_MAIN_DEFS()                                            \\",
+          "#define GREATEST_INIT()                                                 \\",
+          "#define GREATEST_MAIN_BEGIN()                                           \\",
+          "#define GREATEST_PRINT_REPORT()                                         \\",
+          "#define GREATEST_MAIN_END()                                             \\",
+          "#if GREATEST_USE_ABBREVS",
+          "#define TEST           GREATEST_TEST",
+          "#define SUITE          GREATEST_SUITE",
+          "#define SUITE_EXTERN   GREATEST_SUITE_EXTERN",
+          "#define RUN_TEST       GREATEST_RUN_TEST",
+          "#define RUN_TEST1      GREATEST_RUN_TEST1",
+          "#define RUN_SUITE      GREATEST_RUN_SUITE",
+          "#define IGNORE_TEST    GREATEST_IGNORE_TEST",
+          "#define ASSERT         GREATEST_ASSERT",
+          "#define ASSERTm        GREATEST_ASSERTm",
+          "#define ASSERT_FALSE   GREATEST_ASSERT_FALSE",
+          "#define ASSERT_EQ      GREATEST_ASSERT_EQ",
+          "#define ASSERT_EQ_FMT  GREATEST_ASSERT_EQ_FMT",
+          "#define ASSERT_IN_RANGE GREATEST_ASSERT_IN_RANGE",
+          "#define ASSERT_EQUAL_T GREATEST_ASSERT_EQUAL_T",
+          "#define ASSERT_STR_EQ  GREATEST_ASSERT_STR_EQ",
+          "#define ASSERT_STRN_EQ GREATEST_ASSERT_STRN_EQ",
+          "#define ASSERT_MEM_EQ  GREATEST_ASSERT_MEM_EQ",
+          "#define ASSERT_ENUM_EQ GREATEST_ASSERT_ENUM_EQ",
+          "#define ASSERT_FALSEm  GREATEST_ASSERT_FALSEm",
+          "#define ASSERT_EQm     GREATEST_ASSERT_EQm",
+          "#define ASSERT_EQ_FMTm GREATEST_ASSERT_EQ_FMTm",
+          "#define ASSERT_IN_RANGEm GREATEST_ASSERT_IN_RANGEm",
+          "#define ASSERT_EQUAL_Tm GREATEST_ASSERT_EQUAL_Tm",
+          "#define ASSERT_STR_EQm GREATEST_ASSERT_STR_EQm",
+          "#define ASSERT_STRN_EQm GREATEST_ASSERT_STRN_EQm",
+          "#define ASSERT_MEM_EQm GREATEST_ASSERT_MEM_EQm",
+          "#define ASSERT_ENUM_EQm GREATEST_ASSERT_ENUM_EQm",
+          "#define PASS           GREATEST_PASS",
+          "#define FAIL           GREATEST_FAIL",
+          "#define SKIP           GREATEST_SKIP",
+          "#define PASSm          GREATEST_PASSm",
+          "#define FAILm          GREATEST_FAILm",
+          "#define SKIPm          GREATEST_SKIPm",
+          "#define SET_SETUP      GREATEST_SET_SETUP_CB",
+          "#define SET_TEARDOWN   GREATEST_SET_TEARDOWN_CB",
+          "#define CHECK_CALL     GREATEST_CHECK_CALL",
+          "#define SHUFFLE_TESTS  GREATEST_SHUFFLE_TESTS",
+          "#define SHUFFLE_SUITES GREATEST_SHUFFLE_SUITES",
+          "#ifdef GREATEST_VA_ARGS",
+          "#define RUN_TESTp      GREATEST_RUN_TESTp",
+          "#endif",
+          "#if GREATEST_USE_LONGJMP",
+          "#define ASSERT_OR_LONGJMP  GREATEST_ASSERT_OR_LONGJMP",
+          "#define ASSERT_OR_LONGJMPm GREATEST_ASSERT_OR_LONGJMPm",
+          "#define FAIL_WITH_LONGJMP  GREATEST_FAIL_WITH_LONGJMP",
+          "#define FAIL_WITH_LONGJMPm GREATEST_FAIL_WITH_LONGJMPm",
+          "#endif",
+          "#endif /* USE_ABBREVS */",
+          "#if defined(__cplusplus) && !defined(GREATEST_NO_EXTERN_CPLUSPLUS)",
+          "#endif",
+          "#endif"
+        ],
+        "deps/theft/theft.c": [
+          "#include <string.h>",
+          "#include \"theft.h\"",
+          "#include \"theft_types_internal.h\"",
+          "#include \"theft_bloom.h\"",
+          "#include \"theft_mt.h\""
+        ],
+        "deps/theft/theft.h": [
+          "#ifndef THEFT_H",
+          "#define THEFT_H",
+          "#include <stdlib.h>",
+          "#include <stdio.h>",
+          "#include <stdint.h>",
+          "#include <stdbool.h>",
+          "#define THEFT_VERSION_MAJOR 0",
+          "#define THEFT_VERSION_MINOR 2",
+          "#define THEFT_VERSION_PATCH 0",
+          "#define THEFT_MAX_ARITY 10",
+          "#include \"theft_types.h\"",
+          "#define THEFT_DEF_TRIALS 100",
+          "#define THEFT_BLOOM_BITS_MIN 13 /* 1 KB */",
+          "#define THEFT_BLOOM_BITS_MAX 33 /* 1 GB */",
+          "#endif"
+        ],
+        "deps/theft/theft_bloom.c": [
+          "#include <string.h>",
+          "#include <stdio.h>",
+          "#include \"theft.h\"",
+          "#include \"theft_bloom.h\"",
+          "#define DEFAULT_BLOOM_BITS 17",
+          "#define DEBUG_BLOOM_FILTER 0",
+          "#define LOG2_BITS_PER_BYTE 3",
+          "#define HASH_COUNT 4",
+          "        #if DEBUG_BLOOM_FILTER > 1",
+          "        #endif",
+          "    #if DEBUG_BLOOM_FILTER",
+          "    #endif",
+          "    #define TRIAL_MULTIPILER 14",
+          "    #if DEBUG_BLOOM_FILTER",
+          "    #endif"
+        ],
+        "deps/theft/theft_bloom.h": [
+          "#ifndef THEFT_BLOOM_H",
+          "#define THEFT_BLOOM_H",
+          "#include <stdlib.h>",
+          "#include <stdint.h>",
+          "#include <stdbool.h>",
+          "#endif"
+        ],
+        "deps/theft/theft_hash.c": [
+          "#include \"theft.h\""
+        ],
+        "deps/theft/theft_mt.c": [
+          "#include <stdlib.h>",
+          "#include <stdio.h>",
+          "#include \"theft_mt.h\"",
+          "#define NN THEFT_MT_PARAM_N",
+          "#define MM 156",
+          "#define MATRIX_A 0xB5026F5AA96619E9ULL",
+          "#define UM 0xFFFFFFFF80000000ULL /* Most significant 33 bits */",
+          "#define LM 0x7FFFFFFFULL /* Least significant 31 bits */"
+        ],
+        "deps/theft/theft_mt.h": [
+          "#ifndef THEFT_MT_H",
+          "#define THEFT_MT_H",
+          "#include <stdint.h>",
+          "#define THEFT_MT_PARAM_N 312",
+          "#endif"
+        ],
+        "deps/theft/theft_types.h": [
+          "#ifndef THEFT_TYPES_H",
+          "#define THEFT_TYPES_H",
+          "#define THEFT_SKIP ((void *)-1)",
+          "#define THEFT_ERROR ((void *)-2)",
+          "#define THEFT_DEAD_END ((void *)-1)",
+          "#define THEFT_NO_MORE_TACTICS ((void *)-3)",
+          "#define THEFT_BLOOM_DISABLE ((uint8_t)-1)",
+          "#endif"
+        ],
+        "deps/theft/theft_types_internal.h": [
+          "#ifndef THEFT_TYPES_INTERNAL_H",
+          "#define THEFT_TYPES_INTERNAL_H",
+          "#define THEFT_MAX_TACTICS ((uint32_t)-1)",
+          "#define DEFAULT_THEFT_SEED 0xa600d16b175eedL",
+          "#endif"
+        ],
+        "src/bonus.h": [
+          "#ifndef BONUS_H",
+          "#define BONUS_H BONUS_H",
+          "#include \"../config.h\"",
+          "#define ASSIGN_LOWER(v) \\",
+          "#define ASSIGN_UPPER(v) \\",
+          "#define ASSIGN_DIGIT(v) \\",
+          "#define COMPUTE_BONUS(last_ch, ch) (bonus_states[bonus_index[(unsigned char)(ch)]][(unsigned char)(last_ch)])",
+          "#endif"
+        ],
+        "src/choices.c": [
+          "#include <stdlib.h>",
+          "#include <stdio.h>",
+          "#include <string.h>",
+          "#include <pthread.h>",
+          "#include <unistd.h>",
+          "#include <errno.h>",
+          "#include \"options.h\"",
+          "#include \"choices.h\"",
+          "#include \"match.h\"",
+          "#define INITIAL_BUFFER_CAPACITY 4096",
+          "#define INITIAL_CHOICE_CAPACITY 128",
+          "#define BATCH_SIZE 512"
+        ],
+        "src/choices.h": [
+          "#ifndef CHOICES_H",
+          "#define CHOICES_H CHOICES_H",
+          "#include <stdio.h>",
+          "#include \"match.h\"",
+          "#include \"options.h\"",
+          "#endif"
+        ],
+        "src/config.def.h": [
+          "#define TTY_COLOR_HIGHLIGHT TTY_COLOR_YELLOW",
+          "#define SCORE_GAP_LEADING -0.005",
+          "#define SCORE_GAP_TRAILING -0.005",
+          "#define SCORE_GAP_INNER -0.01",
+          "#define SCORE_MATCH_CONSECUTIVE 1.0",
+          "#define SCORE_MATCH_SLASH 0.9",
+          "#define SCORE_MATCH_WORD 0.8",
+          "#define SCORE_MATCH_CAPITAL 0.7",
+          "#define SCORE_MATCH_DOT 0.6",
+          "#define KEYTIMEOUT 25",
+          "#define DEFAULT_TTY \"/dev/tty\"",
+          "#define DEFAULT_PROMPT \"> \"",
+          "#define DEFAULT_NUM_LINES 10",
+          "#define DEFAULT_WORKERS 0",
+          "#define DEFAULT_SHOW_INFO 0"
+        ],
+        "src/fzy.c": [
+          "#include <stdio.h>",
+          "#include <string.h>",
+          "#include <stdlib.h>",
+          "#include <ctype.h>",
+          "#include <limits.h>",
+          "#include <unistd.h>",
+          "#include \"match.h\"",
+          "#include \"tty.h\"",
+          "#include \"choices.h\"",
+          "#include \"options.h\"",
+          "#include \"tty_interface.h\"",
+          "#include \"../config.h\""
+        ],
+        "src/match.c": [
+          "#include <ctype.h>",
+          "#include <string.h>",
+          "#include <strings.h>",
+          "#include <stdio.h>",
+          "#include <float.h>",
+          "#include <math.h>",
+          "#include <stdlib.h>",
+          "#include \"match.h\"",
+          "#include \"bonus.h\"",
+          "#include \"../config.h\"",
+          "#define SWAP(x, y, T) do { T SWAP = x; x = y; y = SWAP; } while (0)",
+          "#define max(a, b) (((a) > (b)) ? (a) : (b))"
+        ],
+        "src/match.h": [
+          "#ifndef MATCH_H",
+          "#define MATCH_H MATCH_H",
+          "#include <math.h>",
+          "#define SCORE_MAX INFINITY",
+          "#define SCORE_MIN -INFINITY",
+          "#define MATCH_MAX_LEN 1024",
+          "#endif"
+        ],
+        "src/options.c": [
+          "#include <getopt.h>",
+          "#include <limits.h>",
+          "#include <stdio.h>",
+          "#include <stdlib.h>",
+          "#include <string.h>",
+          "#include \"options.h\"",
+          "#include \"../config.h\""
+        ],
+        "src/options.h": [
+          "#ifndef OPTIONS_H",
+          "#define OPTIONS_H OPTIONS_H",
+          "#endif"
+        ],
+        "src/tty.c": [
+          "#include <stdio.h>",
+          "#include <unistd.h>",
+          "#include <fcntl.h>",
+          "#include <stdlib.h>",
+          "#include <stdarg.h>",
+          "#include <termios.h>",
+          "#include <sys/ioctl.h>",
+          "#include <sys/select.h>",
+          "#include <signal.h>",
+          "#include <errno.h>",
+          "#include \"tty.h\"",
+          "#include \"../config.h\""
+        ],
+        "src/tty.h": [
+          "#ifndef TTY_H",
+          "#define TTY_H TTY_H",
+          "#include <termios.h>",
+          "#define TTY_COLOR_BLACK 0",
+          "#define TTY_COLOR_RED 1",
+          "#define TTY_COLOR_GREEN 2",
+          "#define TTY_COLOR_YELLOW 3",
+          "#define TTY_COLOR_BLUE 4",
+          "#define TTY_COLOR_MAGENTA 5",
+          "#define TTY_COLOR_CYAN 6",
+          "#define TTY_COLOR_WHITE 7",
+          "#define TTY_COLOR_NORMAL 9",
+          "#endif"
+        ],
+        "src/tty_interface.c": [
+          "#include <ctype.h>",
+          "#include <stdio.h>",
+          "#include <stdlib.h>",
+          "#include <string.h>",
+          "#include \"match.h\"",
+          "#include \"tty_interface.h\"",
+          "#include \"../config.h\"",
+          "#ifdef TTY_SELECTION_UNDERLINE",
+          "#else",
+          "#endif",
+          "#define KEY_CTRL(key) ((const char[]){((key) - ('@')), '\\0'})",
+          "#undef KEY_CTRL"
+        ],
+        "src/tty_interface.h": [
+          "#ifndef TTY_INTERFACE_H",
+          "#define TTY_INTERFACE_H TTY_INTERFACE_H",
+          "#include \"choices.h\"",
+          "#include \"options.h\"",
+          "#include \"tty.h\"",
+          "#define SEARCH_SIZE_MAX 4096",
+          "#endif"
+        ],
+        "test/fzytest.c": [
+          "#include \"greatest/greatest.h\""
+        ],
+        "test/test_choices.c": [
+          "#define _GNU_SOURCE",
+          "#include <stdlib.h>",
+          "#include <string.h>",
+          "#include \"../config.h\"",
+          "#include \"options.h\"",
+          "#include \"choices.h\"",
+          "#include \"greatest/greatest.h\"",
+          "#define ASSERT_SIZE_T_EQ(a,b) ASSERT_EQ_FMT((size_t)(a), (b), \"%zu\")"
+        ],
+        "test/test_match.c": [
+          "#include <stdlib.h>",
+          "#include \"../config.h\"",
+          "#include \"match.h\"",
+          "#include \"greatest/greatest.h\"",
+          "#define SCORE_TOLERANCE 0.000001",
+          "#define ASSERT_SCORE_EQ(a,b) ASSERT_IN_RANGE((a), (b), SCORE_TOLERANCE)",
+          "#define ASSERT_SIZE_T_EQ(a,b) ASSERT_EQ_FMT((size_t)(a), (b), \"%zu\")"
+        ],
+        "test/test_properties.c": [
+          "#define _DEFAULT_SOURCE",
+          "#include <string.h>",
+          "#include \"greatest/greatest.h\"",
+          "#include \"theft/theft.h\"",
+          "#include \"match.h\""
+        ]
+      },
+      "recipes": [
+        "\t$(CC) $(CFLAGS) $(CCFLAGS) -Isrc -o $@ $(TESTOBJECTS) $(LIBS)",
+        "\tcd test/acceptance && bundle --quiet && bundle exec ruby acceptance_test.rb",
+        "\t$(DEBUGGER) ./test/fzytest",
+        "\t$(CC) $(CFLAGS) $(CCFLAGS) -o $@ $(OBJECTS) $(LIBS)",
+        "\t$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<",
+        "\tcp src/config.def.h config.h",
+        "\tmkdir -p $(DESTDIR)$(BINDIR)",
+        "\tcp fzy $(DESTDIR)$(BINDIR)/",
+        "\tchmod 755 ${DESTDIR}${BINDIR}/fzy",
+        "\tmkdir -p $(DESTDIR)$(MANDIR)/man1",
+        "\tcp fzy.1 $(DESTDIR)$(MANDIR)/man1/",
+        "\tchmod 644 ${DESTDIR}${MANDIR}/man1/fzy.1",
+        "\tclang-format -i src/*.c src/*.h",
+        "\trm -f fzy test/fzytest src/*.o deps/*/*.o",
+        "\trm -f config.h"
+      ],
+      "flags": "-Wall -Wextra -g -std=c99 -O3 -pedantic -Ideps -Werror=vla -DVERSION=\\\"${VERSION}\\\" -D_GNU_SOURCE",
+      "compiler": "gcc (Debian 14.2.0-19) 14.2.0"
+    },
+    "actual": {
+      "src/choices.o": [
+        "src/choices.c",
+        "src/choices.h",
+        "src/match.h",
+        "src/options.h"
+      ],
+      "src/fzy.o": [
+        "config.h",
+        "src/choices.h",
+        "src/fzy.c",
+        "src/match.h",
+        "src/options.h",
+        "src/tty.h",
+        "src/tty_interface.h"
+      ],
+      "src/match.o": [
+        "config.h",
+        "src/bonus.h",
+        "src/match.c",
+        "src/match.h"
+      ],
+      "src/options.o": [
+        "config.h",
+        "src/options.c",
+        "src/options.h"
+      ],
+      "src/tty.o": [
+        "config.h",
+        "src/tty.c",
+        "src/tty.h"
+      ],
+      "src/tty_interface.o": [
+        "config.h",
+        "src/choices.h",
+        "src/match.h",
+        "src/options.h",
+        "src/tty.h",
+        "src/tty_interface.c",
+        "src/tty_interface.h"
+      ]
+    },
+    "declared": {
+      "src/choices.o": [
+        "config.h",
+        "src/choices.c"
+      ],
+      "src/fzy.o": [
+        "config.h",
+        "src/fzy.c"
+      ],
+      "src/match.o": [
+        "config.h",
+        "src/match.c"
+      ],
+      "src/options.o": [
+        "config.h",
+        "src/options.c"
+      ],
+      "src/tty.o": [
+        "config.h",
+        "src/tty.c"
+      ],
+      "src/tty_interface.o": [
+        "config.h",
+        "src/tty_interface.c"
+      ]
+    },
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "src/choices.o",
+        "dependency": "config.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty_interface.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/bonus.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/options.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty_interface.h"
+      }
+    ],
+    "added": [],
+    "resolved": [],
+    "refreshed": [
+      "src/choices.o",
+      "src/fzy.o",
+      "src/match.o",
+      "src/options.o",
+      "src/tty.o",
+      "src/tty_interface.o"
+    ],
+    "reused": [],
+    "elapsed_s": 0.07711217924952507
+  },
+  "source_report": {
+    "job_id": "job-6eae2b2b2d5a486cbd777b289da5579a",
+    "trace_id": "trace-61b887ffc14f4624a3dc20f404cd250e",
+    "uri": "artifact://job-6eae2b2b2d5a486cbd777b289da5579a/incremental/incremental-check.json",
+    "sha256": "6b09917d5d7db43a83617f2e952fc4d442324961a0c96351e8bb6cda31288b36",
+    "result_sha256": "191ffdab9228c516028ca4777499b5e66a62d667c72701bab90a568419908d78",
+    "source_schema": "e14-compose-1"
+  }
+}

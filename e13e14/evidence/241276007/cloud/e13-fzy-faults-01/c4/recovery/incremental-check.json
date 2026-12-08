@@ -1,0 +1,108 @@
+{
+  "name": "incremental-check",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "job_id": "job-ee06e191e33f4f73a632969d43ca85e0",
+  "trace_id": "trace-402162c4305446ccad426a0011c3d483",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "role": "echecker",
+    "job_id": "job-ee06e191e33f4f73a632969d43ca85e0",
+    "trace_id": "trace-402162c4305446ccad426a0011c3d483",
+    "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+    "report": "/course/work/e13-fzy-faults-01/c4/recovery/incremental/incremental-check.json",
+    "sha256": "09ea041c9282e256ccf7b79556edaa60f8f81c1ef14d9d3210c72f827434587e",
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty_interface.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/bonus.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "src/choices.o",
+        "dependency": "config.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/options.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty_interface.h"
+      }
+    ]
+  }
+}

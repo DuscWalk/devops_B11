@@ -1,0 +1,8 @@
+{
+  "file": "e13-upstream-student.zip",
+  "sha256": "d9818c5f34d6ff5b6016222dabd7f56daca09ceaa5f525be214e146e3d485435",
+  "source_repository": "git@git.nju.edu.cn:devops-group11/devops-group11.git",
+  "source_commit": "978f84b4c8d7b903b3d3906663de7a9746594668",
+  "source_path": "data/e13-upstream-student.zip",
+  "description": "教师发放的 H1 jsmn、H2 inih、H3 tiny-AES-c 课程适配副本，由 A11 仓库取得；B11 自行运行并记录结果。"
+}

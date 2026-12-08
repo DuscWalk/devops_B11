@@ -1,0 +1,7 @@
+{
+  "accepted": false,
+  "source_unchanged": true,
+  "error": "ValueError",
+  "reason": "Sandbox patch/build validation failed",
+  "makefile_sha256": "06ac5055743d0ff82cb401cc65d69c8cd4443b8000a332273509f8a6ad90350b"
+}

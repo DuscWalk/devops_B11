@@ -1,0 +1,93 @@
+{
+  "name": "draft",
+  "commit": "3aadb81763c79651e4dfa99b725ba921ee2b8a39",
+  "job_id": "job-0d4a734f87254ba88cee0be8eb054f0a",
+  "trace_id": "trace-40aa010b179f4af0a72a826f42fe6a74",
+  "status": "SUCCEEDED",
+  "data": {
+    "status": "SUCCEEDED",
+    "role": "draft",
+    "job_id": "job-0d4a734f87254ba88cee0be8eb054f0a",
+    "trace_id": "trace-40aa010b179f4af0a72a826f42fe6a74",
+    "commit": "3aadb81763c79651e4dfa99b725ba921ee2b8a39",
+    "result": {
+      "status": "SUCCEEDED",
+      "detector": "DRAFT_TEACHING_REPLAY",
+      "trace_id": "e6-b-3be5d7b20ae3459bbaa37d1f21b46b4e",
+      "candidate_source": "Manual model response replay; no model/API call in this command",
+      "candidate_sha256": "7bf4b0b9861137354132a2a7676b567ec2de1f0ee71161034a27e8a7b06f4e90",
+      "attempts": [
+        {
+          "iteration": 1,
+          "tag": "e6-draft-replay:3be5d7b20ae3459bbaa37d1f21b46b4e-1",
+          "command": [
+            "docker",
+            "build",
+            "--progress=plain",
+            "-f",
+            "/course/work/final-20261208/H2-inih/draft-build/iter-01/Dockerfile",
+            "-t",
+            "e6-draft-replay:3be5d7b20ae3459bbaa37d1f21b46b4e-1",
+            "/course/work/final-20261208/H2-inih/draft-build/project"
+          ],
+          "build_exit_code": 1,
+          "failure_class": "MISSING_MAKE"
+        },
+        {
+          "iteration": 2,
+          "tag": "e6-draft-replay:3be5d7b20ae3459bbaa37d1f21b46b4e-2",
+          "command": [
+            "docker",
+            "build",
+            "--progress=plain",
+            "-f",
+            "/course/work/final-20261208/H2-inih/draft-build/iter-02/Dockerfile",
+            "-t",
+            "e6-draft-replay:3be5d7b20ae3459bbaa37d1f21b46b4e-2",
+            "/course/work/final-20261208/H2-inih/draft-build/project"
+          ],
+          "build_exit_code": 0,
+          "image_id": "sha256:e1fcd8e819ff1325dd0ff1dfc1fc8d75a54db4c59ca43e404191282b85f3c567"
+        }
+      ],
+      "input_sha256": {
+        ".gitignore": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+        "Dockerfile.broken": "847ad34b6e36cdc04afd82e4fc52570ddc8363cc02dc6681cf713513e285d516",
+        "LICENSE.upstream": "9ae3b39e83e9158e44b67733baa3bb2d84e80efdcfb14a5820210a42c7abdf7f",
+        "Makefile": "6230673047c6a80a96eeb48322d4a5e6c64194531f69f64e56be73fb915adf9d",
+        "UPSTREAM.md": "15632b15f9d53bccc5d7ac80dac00cfcfc9f6434c482cdf3a5d9802d214dc249",
+        "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+        "extra.h": "fafd25b6f7390357e1f4a0b8bd251114f51b4c2ca4561610a61e8452b0778cdc",
+        "helper.c": "f6ba5dc69ee2206f3ddc80450a217bedb313757b2baf204b1eb01e3fb6df84e2",
+        "ini.h": "db3995229183d50d42cb675bf048f04525aed857fe3e4e39a54a1d7dd2f0f2e9",
+        "main.c": "80c5ff657b61286f208a8c92e8c47b8a78f5c4217e36b0c37c5628c508f1947a",
+        "unused.h": "e2780d03dc96f11919fe5856b9e3026bd1e1e76ec1a9612f789c4dd204b09b06"
+      },
+      "verification": {
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--network",
+          "none",
+          "--cpus",
+          "1",
+          "--memory",
+          "128m",
+          "--pids-limit",
+          "64",
+          "--cidfile",
+          "/course/work/final-20261208/H2-inih/draft-build/verify-container-id.txt",
+          "sha256:e1fcd8e819ff1325dd0ff1dfc1fc8d75a54db4c59ca43e404191282b85f3c567"
+        ],
+        "exit_code": 0,
+        "expected_output": "1",
+        "actual_output": "1\n",
+        "output_matches": true
+      },
+      "elapsed_ms": 106015
+    },
+    "artifact": "/course/work/final-20261208/H2-inih/draft-build/result.json",
+    "sha256": "d620fef23d86537c089884b541c7ea883cb1e6fed80967a5dabba5a98dbbbfae"
+  }
+}

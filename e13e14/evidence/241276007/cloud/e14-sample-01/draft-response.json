@@ -1,0 +1,5 @@
+{
+  "role": "draft",
+  "http": 422,
+  "error": "{\"status\": \"FAILED\", \"role\": \"draft\", \"job_id\": \"job-95507354bcaf4554b9cc81f47bd57248\", \"trace_id\": \"trace-153aa39206364dfe8cb200fb1cdd5bea\", \"error_code\": \"DRAFT_FAILED\"}\n"
+}

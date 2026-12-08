@@ -1,0 +1,41 @@
+{
+  "executor": "241276007 (B11)",
+  "profile": "fzy",
+  "base": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+  "target": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "C1": {
+    "status": "PASS_B11_ROLE_REHEARSAL",
+    "a_role_job": "job-12a9ea890d4d4b1cb00c63ef47e43e69",
+    "b_job": "job-c48f45b897714f9cbc87a93cdd30996d",
+    "source_report": {
+      "job_id": "job-12a9ea890d4d4b1cb00c63ef47e43e69",
+      "trace_id": "trace-dcec1d0092464d8a93750dd260018a6c",
+      "uri": "artifact://job-12a9ea890d4d4b1cb00c63ef47e43e69/incremental-check.json",
+      "sha256": "71493ec51ef97f743cdedec1fe612c1d8ca8dab390f59bb6265f9d8f49b437ca"
+    }
+  },
+  "C2": {
+    "status": "PASS",
+    "job": "job-d7a0e6c2a6ff48f4b319d185b4bb4f4d",
+    "code": "STALE_REPORT"
+  },
+  "C3": {
+    "status": "PASS",
+    "job": "job-fd39516e4b8b454da7167ed91229e0dd",
+    "code": "ARTIFACT_HASH_MISMATCH",
+    "original_sha256": "23ae4c5e919d2912592eb49db8545a3b4a969f03d4d97ece54109ac73bebc359",
+    "modified_sha256": "e7b6444e6d7b45e10b36bc5edea6705245cd49ac7dc57ecac5f9f1843b9a1c56"
+  },
+  "C5": {
+    "status": "PASS",
+    "evidence": "c5-rollback/receipt.json"
+  },
+  "C7": {
+    "status": "PASS",
+    "failed_job": "job-fd39516e4b8b454da7167ed91229e0dd",
+    "success_job": "job-c48f45b897714f9cbc87a93cdd30996d",
+    "artifacts_checked": 367
+  },
+  "independent_A11_result": "见A组提交；此脚本没有执行 A11 本人独立对测",
+  "teacher_hidden": "未提供"
+}

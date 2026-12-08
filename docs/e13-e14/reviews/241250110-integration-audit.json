@@ -1,0 +1,44 @@
+{
+  "reviewer": "241276007",
+  "evidence_executor": "241250110",
+  "date": "2026-12-05",
+  "reviewed_commit": "860c0621ecc45899e421f3eb99679b689cda14b0",
+  "manifest_files_verified": 44,
+  "restored_logs": [
+    "fzy-visible/run.log",
+    "lua-visible/run.log"
+  ],
+  "raw_archive_sha256": "33e8f8b5729099b27e99c17b35d07e97381cd184126e5dff58bf8ac469490926",
+  "projects": {
+    "fzy": {
+      "status": "PASS",
+      "artifact_counts": {
+        "a-role-by-b11": 270,
+        "b-handoff": 367
+      },
+      "before_after_source_files": 45,
+      "a_job": "job-ce48cdebfcdd49098fdb87c57cf9b066",
+      "b_job": "job-f0bcdce97bb340eb95162628c4b1245d",
+      "C2": "PASS",
+      "C3": "PASS",
+      "C5": "PASS",
+      "missing_after_repair": 0,
+      "candidate_image_id": "sha256:f99d77eec6a3501bdcd30550637051e01a1451c64f94b2f22203e8a2e433514d"
+    },
+    "lua": {
+      "status": "PASS",
+      "artifact_counts": {
+        "a-role-by-b11": 741,
+        "b-handoff": 895
+      },
+      "before_after_source_files": 112,
+      "a_job": "job-d5c12921467742eda2ffd577d23a30e6",
+      "b_job": "job-a769fb2cffa54cbab872345ca115356e",
+      "C2": "PASS",
+      "C3": "PASS",
+      "C5": "PASS",
+      "missing_after_repair": 0,
+      "candidate_image_id": "sha256:c4157d66ee1d8d3b229399ba946863961edfc63ce916790650600c6e38a8949c"
+    }
+  }
+}

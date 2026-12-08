@@ -1,0 +1,10 @@
+{
+  "image_id": "sha256:ffcee66a707b7d752aeb82c1a6c1d48f9b18b11f2d8a4b4931ac8e0846386fa4",
+  "versions": {
+    "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+    "make": "GNU Make 4.4.1",
+    "git": "git version 2.47.3",
+    "strace": "strace -- version 6.13",
+    "python3": "Python 3.13.14"
+  }
+}

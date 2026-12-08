@@ -1,0 +1,546 @@
+{
+  "status": "SUCCEEDED",
+  "role": "buildchecker",
+  "job_id": "job-34c24f8a28734631bb49466d32b0aaac",
+  "trace_id": "trace-16e7510f52f04f8fa55e09860acfeabd",
+  "commit": "04c342cd0bbff6f9a790ba1f3abc79517bbec096",
+  "result": {
+    "status": "SUCCEEDED",
+    "detector": "BUILDCHECKER_TEACHING",
+    "detector_version": "0.2.0-teaching",
+    "trace_id": "e6-05571aa3f5764e33bf89cc52215adbb6",
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/choices.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.281",
+            "line": 2240,
+            "pid": 281,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.282",
+            "line": 23,
+            "pid": 282,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/choices.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/match.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.281",
+            "line": 2241,
+            "pid": 281,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.282",
+            "line": 23,
+            "pid": 282,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/choices.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/options.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.281",
+            "line": 2239,
+            "pid": 281,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.282",
+            "line": 23,
+            "pid": 282,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/choices.c"
+        ]
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "src/choices.o",
+        "dependency": "config.h",
+        "evidence": [
+          {
+            "source": "make_database",
+            "artifact": "make-db.txt",
+            "line": 1390,
+            "declaration": "src/choices.o: src/choices.c config.h"
+          }
+        ],
+        "scope": "Not observed in this recipe job under this build configuration"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/choices.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.272",
+            "line": 2189,
+            "pid": 272,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.273",
+            "line": 23,
+            "pid": 273,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/fzy.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/match.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.272",
+            "line": 1698,
+            "pid": 272,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.273",
+            "line": 23,
+            "pid": 273,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/fzy.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/options.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.272",
+            "line": 2190,
+            "pid": 272,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.273",
+            "line": 23,
+            "pid": 273,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/fzy.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.272",
+            "line": 1945,
+            "pid": 272,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.273",
+            "line": 23,
+            "pid": 273,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/fzy.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty_interface.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.272",
+            "line": 2191,
+            "pid": 272,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.273",
+            "line": 23,
+            "pid": 273,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/fzy.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/bonus.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.275",
+            "line": 1601,
+            "pid": 275,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.276",
+            "line": 23,
+            "pid": 276,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/match.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/match.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.275",
+            "line": 1600,
+            "pid": 275,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.276",
+            "line": 23,
+            "pid": 276,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/match.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/options.o",
+        "dependency": "src/options.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.284",
+            "line": 1563,
+            "pid": 284,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.285",
+            "line": 23,
+            "pid": 285,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/options.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty.o",
+        "dependency": "src/tty.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.278",
+            "line": 2663,
+            "pid": 278,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.279",
+            "line": 23,
+            "pid": 279,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/tty.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/choices.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.287",
+            "line": 1593,
+            "pid": 287,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.288",
+            "line": 23,
+            "pid": 288,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/tty_interface.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/match.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.287",
+            "line": 1345,
+            "pid": 287,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.288",
+            "line": 23,
+            "pid": 288,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/tty_interface.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/options.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.287",
+            "line": 1594,
+            "pid": 287,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.288",
+            "line": 23,
+            "pid": 288,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/tty_interface.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.287",
+            "line": 1595,
+            "pid": 287,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.288",
+            "line": 23,
+            "pid": 288,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/tty_interface.c"
+        ]
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty_interface.h",
+        "evidence": [
+          {
+            "source": "system_call",
+            "trace_file": "t.287",
+            "line": 1592,
+            "pid": 287,
+            "operation": "openat"
+          },
+          {
+            "source": "system_call",
+            "trace_file": "t.288",
+            "line": 23,
+            "pid": 288,
+            "operation": "openat"
+          }
+        ],
+        "declared_dependencies": [
+          "config.h",
+          "src/tty_interface.c"
+        ]
+      }
+    ],
+    "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+    "build_command": [
+      "make",
+      "fzy"
+    ],
+    "clean_command": [
+      "make",
+      "clean"
+    ],
+    "input_sha256": {
+      ".clang-format": "267a0d6c0f09eb2f4df21626b942770cd196e88c25fc7be6dcb734705d53634f",
+      ".github/workflows/test.yml": "1669644e50f7c8725567d8612c4063035823f9ec219fafbba1709d7bdc1e35d9",
+      ".gitignore": "a707a85bdaa91290e6916257b31c63f4f1e4cbf2b8b6a3419abd921c6719a902",
+      ".travis.yml": "e9775453ea9cac01c27828a338e1d4935535e539b10fba5b10349bf73ff30cc6",
+      "ALGORITHM.md": "9574111df28edb71ca5601242afecbf4482a5691d5882206ad86bc5e0cadabf6",
+      "CHANGELOG.md": "f4daeb460394ba6f7c97360afffe60c46f89e77b7b34d74b89969d7f200b3666",
+      "LICENSE": "4f13fd12e890f80db67d2cc489b5f982e7713434c2ed3987b7e6ad05211a79b2",
+      "Makefile": "f42a5c6658dc04915b0ed73eeafba273db6d6a4f4bb952637ec5ca81fd66e885",
+      "README.md": "509d5e3d5089b9df7aad3f092401163f91de5192e3fb2b494f40631b590fa9e1",
+      "contrib/fzy-dvtm": "23aa804ce4a23b94ae5b2c38a0c3c902c507e1858b7788aa33baa037a702f101",
+      "contrib/fzy-tmux": "9d3da02a3e97bad30eeced50afe50fccafd1ccc660fccc169e6ab42a52b2c4db",
+      "deps/greatest/greatest.h": "4ecd1c1c1b1d2cd7f0c8b0c9d87f92030b9ef7910da3a8197076b17d13076940",
+      "deps/greatest/package.json": "e909dae0a0ff00d97248a6bb1de0a27712a0229e34ba1f950243761dd3cba2c6",
+      "deps/theft/.gitignore": "92c35ba574e601eed3b2769dd3f7d736773ad01719b0b51025906672f217ff8c",
+      "deps/theft/LICENSE": "f9c50832c0c349b16feb0399ddc8405ecdf3de2827acca65ea6992e22d5b1381",
+      "deps/theft/theft.c": "76f88d752a71fc98121dfd3d6be3625da94ae61edcc4c4386177918bfa4b4fd2",
+      "deps/theft/theft.h": "ea07a4293297a54e1affa302bbd0d4eb12cb32e54ab00405fb2ec1926ebfc16d",
+      "deps/theft/theft_bloom.c": "6cd5f61b02c1fb607e96aa8b2328bfe098cb6ac3fa16b44b8e2c170c2fff964b",
+      "deps/theft/theft_bloom.h": "945b2841dfe95bccdb3742e0c7c6f7d41d3dd6a8d654a075a04933c6e01aa444",
+      "deps/theft/theft_hash.c": "be8bc2dd729791c037e81aaf95433a34426080658d47965e74b574541c3b686b",
+      "deps/theft/theft_mt.c": "355aa50897f68cb8be69cb5903a9fb53c8c48acb5ba932a870399f16917f1071",
+      "deps/theft/theft_mt.h": "b57abd1752f337947aeb9da9b2bb9d21e78ba899771d0d207412737cc9a63638",
+      "deps/theft/theft_types.h": "7f2f99595912f41c53f88b055cfb877547827ca4cf439bb5ad351071c03f1eac",
+      "deps/theft/theft_types_internal.h": "6935f453f3c2eaf0dad844d1a897b1d372a600e5b84ab3f154e7207eb03fb7ff",
+      "fzy.1": "a31fc2dcfc8c9d66b0adf3cb1b736256d383a8b5b1ed3d9dd3640e36473282ba",
+      "src/bonus.h": "8b9ae66b520ea006d0868005f47391a6e2930d1d95148e9471d684ec2803f2f5",
+      "src/choices.c": "44366ecbe1032113b4fa3b01e4418fe7475cc883d253e43401be7b0e9b66019d",
+      "src/choices.h": "8b8b60f8efff71ea6fd2b12286e70c0b75b612e878d883e451079ee4e9631707",
+      "src/config.def.h": "0ac4897b0a45194dc364d592b7dd374d25a0ba943a5d4b40edb384d932d103ad",
+      "src/fzy.c": "12ea51b7d92071414bb29700351458cead5a442d511a83bdcf376c739359b85e",
+      "src/match.c": "6c5fee41395f12bb5d18c3f637a8b20c919e9775f587ed5976367c361e915913",
+      "src/match.h": "615344473216fc43896551c162e165924224dbf82ff1458d80e70729cc60758c",
+      "src/options.c": "0350a39f5c3601f687b368b849519cd9e25c6923400d5437f974f6c941599378",
+      "src/options.h": "fc8995d8fd01d23af07b1296a02c09fbb9aefca23bbac202457c15f67eef72fa",
+      "src/tty.c": "62b244e7ac6c31645c163f07300f843b91b58f24e9c3b1581c08c55551ce74ca",
+      "src/tty.h": "96c673f7e3d7ba2bbc0f9cb5ebb173730079dbf1a4579ec46f38f32e3012ca53",
+      "src/tty_interface.c": "574d976907ce5c33757ca4afdb20890c5a54f7b8b96141678f342b5d5b44d40f",
+      "src/tty_interface.h": "accc253b62d46d9caeaa76448704cdb59b67b3da85dda0adc7c259f82f471f5b",
+      "test/acceptance/Gemfile": "2d7a9140c9e1026f9c74d791befba53f6454f42583e3b46d90d416098f90da51",
+      "test/acceptance/Gemfile.lock": "62b2635f567a73ea1d579297ed737ae6fdd85dbe55f807334d42a4e6f305efc7",
+      "test/acceptance/acceptance_test.rb": "3cdf182d2b67b7c07e3dcaf3fc4a79f76bbd411b5b52545ce0607462cd355cc0",
+      "test/fzytest.c": "6b62d786f02a69c4912e762ddd4b7f90962f5db18cd613a67f461762e249ebd9",
+      "test/test_choices.c": "8fbe05d66662840b42be7656449eec50c40e3ec72b8630e1d95dfbcbc81569a7",
+      "test/test_match.c": "68f3ba2b29e4e61491da637d3b927bdc0cdd60eee6c613ed2eb240d062a169e6",
+      "test/test_properties.c": "0f7b9edffe5cfaf0d1a1978810155d70c7ccbe568a4f6323412a7b60342f28be"
+    },
+    "clean_exit_code": 0,
+    "trace_command": [
+      "strace",
+      "-ff",
+      "-s",
+      "4096",
+      "-o",
+      "/course/work/e14-fzy-01/baseline-full/trace/t",
+      "-e",
+      "trace=%file,%process",
+      "make",
+      "-p",
+      "fzy"
+    ],
+    "build_exit_code": 0,
+    "observed_targets": [
+      "config.h",
+      "fzy",
+      "src/choices.o",
+      "src/fzy.o",
+      "src/match.o",
+      "src/options.o",
+      "src/tty.o",
+      "src/tty_interface.o"
+    ],
+    "artifacts": {
+      "actual_graph": "actual-graph.json",
+      "declared_graph": "declared-graph.json",
+      "processes": "processes.json",
+      "make_database": "make-db.txt",
+      "trace_directory": "trace"
+    },
+    "elapsed_ms": 1693
+  },
+  "artifact": "/course/work/e14-fzy-01/baseline-full/findings.json",
+  "graph_sha256": "608e99058458a1b06b09ad57afe1c866b123255ff4fea1700e934f7b2daf7e48",
+  "sha256": "0ec742f06c602abcfcce4fbcd53a565ec8c5891272173a0dcace02d0fb104314"
+}

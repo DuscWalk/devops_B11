@@ -1,0 +1,299 @@
+{
+  "schema_version": "e11e12-1",
+  "kind": "incremental-check",
+  "status": "SUCCEEDED",
+  "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+  "job_id": "job-ee06e191e33f4f73a632969d43ca85e0",
+  "trace_id": "trace-402162c4305446ccad426a0011c3d483",
+  "data": {
+    "schema_version": "e8e10-1",
+    "profile": "FZY_GCC_MAKE_DATABASE",
+    "commit": "28195b3a709995354b6c33cec9bb7c9f81532eb6",
+    "key": {
+      "files": {
+        "config.h": "af16259d66d7a48bf6661519763ee28af8a1433c97d80de80c13a7c737df96ab",
+        "deps/greatest/greatest.h": "4ecd1c1c1b1d2cd7f0c8b0c9d87f92030b9ef7910da3a8197076b17d13076940",
+        "deps/theft/theft.c": "76f88d752a71fc98121dfd3d6be3625da94ae61edcc4c4386177918bfa4b4fd2",
+        "deps/theft/theft.h": "ea07a4293297a54e1affa302bbd0d4eb12cb32e54ab00405fb2ec1926ebfc16d",
+        "deps/theft/theft_bloom.c": "6cd5f61b02c1fb607e96aa8b2328bfe098cb6ac3fa16b44b8e2c170c2fff964b",
+        "deps/theft/theft_bloom.h": "945b2841dfe95bccdb3742e0c7c6f7d41d3dd6a8d654a075a04933c6e01aa444",
+        "deps/theft/theft_hash.c": "be8bc2dd729791c037e81aaf95433a34426080658d47965e74b574541c3b686b",
+        "deps/theft/theft_mt.c": "355aa50897f68cb8be69cb5903a9fb53c8c48acb5ba932a870399f16917f1071",
+        "deps/theft/theft_mt.h": "b57abd1752f337947aeb9da9b2bb9d21e78ba899771d0d207412737cc9a63638",
+        "deps/theft/theft_types.h": "7f2f99595912f41c53f88b055cfb877547827ca4cf439bb5ad351071c03f1eac",
+        "deps/theft/theft_types_internal.h": "6935f453f3c2eaf0dad844d1a897b1d372a600e5b84ab3f154e7207eb03fb7ff",
+        "src/bonus.h": "8b9ae66b520ea006d0868005f47391a6e2930d1d95148e9471d684ec2803f2f5",
+        "src/choices.c": "44366ecbe1032113b4fa3b01e4418fe7475cc883d253e43401be7b0e9b66019d",
+        "src/choices.h": "8b8b60f8efff71ea6fd2b12286e70c0b75b612e878d883e451079ee4e9631707",
+        "src/config.def.h": "af16259d66d7a48bf6661519763ee28af8a1433c97d80de80c13a7c737df96ab",
+        "src/fzy.c": "12ea51b7d92071414bb29700351458cead5a442d511a83bdcf376c739359b85e",
+        "src/match.c": "6c5fee41395f12bb5d18c3f637a8b20c919e9775f587ed5976367c361e915913",
+        "src/match.h": "615344473216fc43896551c162e165924224dbf82ff1458d80e70729cc60758c",
+        "src/options.c": "6c0781a12442c49023356b338fede8a543a80cf1cd50fa71511df01b7f52e306",
+        "src/options.h": "664f8eeeeeadbfdc79df408c6bc476848b7e9b19d589f68c38d90f1cf1d0f429",
+        "src/tty.c": "62b244e7ac6c31645c163f07300f843b91b58f24e9c3b1581c08c55551ce74ca",
+        "src/tty.h": "96c673f7e3d7ba2bbc0f9cb5ebb173730079dbf1a4579ec46f38f32e3012ca53",
+        "src/tty_interface.c": "48523cdfb0a9524e56c678e8beece36bea2ff897607f5774a7d38af05d663952",
+        "src/tty_interface.h": "accc253b62d46d9caeaa76448704cdb59b67b3da85dda0adc7c259f82f471f5b"
+      },
+      "commands": {
+        "src/fzy.o": [
+          "cc",
+          "-DVERSION=\"1.0\"",
+          "-D_GNU_SOURCE",
+          "-Wall",
+          "-Wextra",
+          "-g",
+          "-std=c99",
+          "-O3",
+          "-pedantic",
+          "-Ideps",
+          "-Werror=vla",
+          "src/fzy.c"
+        ],
+        "src/match.o": [
+          "cc",
+          "-DVERSION=\"1.0\"",
+          "-D_GNU_SOURCE",
+          "-Wall",
+          "-Wextra",
+          "-g",
+          "-std=c99",
+          "-O3",
+          "-pedantic",
+          "-Ideps",
+          "-Werror=vla",
+          "src/match.c"
+        ],
+        "src/tty.o": [
+          "cc",
+          "-DVERSION=\"1.0\"",
+          "-D_GNU_SOURCE",
+          "-Wall",
+          "-Wextra",
+          "-g",
+          "-std=c99",
+          "-O3",
+          "-pedantic",
+          "-Ideps",
+          "-Werror=vla",
+          "src/tty.c"
+        ],
+        "src/choices.o": [
+          "cc",
+          "-DVERSION=\"1.0\"",
+          "-D_GNU_SOURCE",
+          "-Wall",
+          "-Wextra",
+          "-g",
+          "-std=c99",
+          "-O3",
+          "-pedantic",
+          "-Ideps",
+          "-Werror=vla",
+          "src/choices.c"
+        ],
+        "src/options.o": [
+          "cc",
+          "-DVERSION=\"1.0\"",
+          "-D_GNU_SOURCE",
+          "-Wall",
+          "-Wextra",
+          "-g",
+          "-std=c99",
+          "-O3",
+          "-pedantic",
+          "-Ideps",
+          "-Werror=vla",
+          "src/options.c"
+        ],
+        "src/tty_interface.o": [
+          "cc",
+          "-DVERSION=\"1.0\"",
+          "-D_GNU_SOURCE",
+          "-Wall",
+          "-Wextra",
+          "-g",
+          "-std=c99",
+          "-O3",
+          "-pedantic",
+          "-Ideps",
+          "-Werror=vla",
+          "src/tty_interface.c"
+        ]
+      },
+      "makefile": "VERSION=1.0\n\nCPPFLAGS=-DVERSION=\\\"${VERSION}\\\" -D_GNU_SOURCE\nCFLAGS+=-Wall -Wextra -g -std=c99 -O3 -pedantic -Ideps -Werror=vla\nPREFIX?=/usr/local\nMANDIR?=$(PREFIX)/share/man\nBINDIR?=$(PREFIX)/bin\nDEBUGGER?=\n\nINSTALL=install\nINSTALL_PROGRAM=$(INSTALL)\nINSTALL_DATA=${INSTALL} -m 644\n\nLIBS=-lpthread\nOBJECTS=src/fzy.o src/match.o src/tty.o src/choices.o src/options.o src/tty_interface.o\nTHEFTDEPS = deps/theft/theft.o deps/theft/theft_bloom.o deps/theft/theft_mt.o deps/theft/theft_hash.o\nTESTOBJECTS=test/fzytest.c test/test_properties.c test/test_choices.c test/test_match.c src/match.o src/choices.o src/options.o $(THEFTDEPS)\n\nall: fzy\n\ntest/fzytest: $(TESTOBJECTS)\n\t$(CC) $(CFLAGS) $(CCFLAGS) -Isrc -o $@ $(TESTOBJECTS) $(LIBS)\n\nacceptance: fzy\n\tcd test/acceptance && bundle --quiet && bundle exec ruby acceptance_test.rb\n\ntest: check\ncheck: test/fzytest\n\t$(DEBUGGER) ./test/fzytest\n\nfzy: $(OBJECTS)\n\t$(CC) $(CFLAGS) $(CCFLAGS) -o $@ $(OBJECTS) $(LIBS)\n\n%.o: %.c config.h\n\t$(CC) $(CPPFLAGS) $(CFLAGS) -c -o $@ $<\n\nconfig.h: src/config.def.h\n\tcp src/config.def.h config.h\n\ninstall: fzy\n\tmkdir -p $(DESTDIR)$(BINDIR)\n\tcp fzy $(DESTDIR)$(BINDIR)/\n\tchmod 755 ${DESTDIR}${BINDIR}/fzy\n\tmkdir -p $(DESTDIR)$(MANDIR)/man1\n\tcp fzy.1 $(DESTDIR)$(MANDIR)/man1/\n\tchmod 644 ${DESTDIR}${MANDIR}/man1/fzy.1\n\nfmt:\n\tclang-format -i src/*.c src/*.h\n\nclean:\n\trm -f fzy test/fzytest src/*.o deps/*/*.o\n\nveryclean: clean\n\trm -f config.h\n\n.PHONY: test check all clean veryclean install fmt acceptance\n",
+      "compiler": "cc (Debian 14.2.0-19) 14.2.0"
+    },
+    "actual": {
+      "src/fzy.o": [
+        "config.h",
+        "src/choices.h",
+        "src/fzy.c",
+        "src/match.h",
+        "src/options.h",
+        "src/tty.h",
+        "src/tty_interface.h"
+      ],
+      "src/match.o": [
+        "config.h",
+        "src/bonus.h",
+        "src/match.c",
+        "src/match.h"
+      ],
+      "src/tty.o": [
+        "config.h",
+        "src/tty.c",
+        "src/tty.h"
+      ],
+      "src/choices.o": [
+        "src/choices.c",
+        "src/choices.h",
+        "src/match.h",
+        "src/options.h"
+      ],
+      "src/options.o": [
+        "config.h",
+        "src/options.c",
+        "src/options.h"
+      ],
+      "src/tty_interface.o": [
+        "config.h",
+        "src/choices.h",
+        "src/match.h",
+        "src/options.h",
+        "src/tty.h",
+        "src/tty_interface.c",
+        "src/tty_interface.h"
+      ]
+    },
+    "declared": {
+      "src/fzy.o": [
+        "config.h",
+        "src/fzy.c"
+      ],
+      "src/match.o": [
+        "config.h",
+        "src/match.c"
+      ],
+      "src/tty.o": [
+        "config.h",
+        "src/tty.c"
+      ],
+      "src/choices.o": [
+        "config.h",
+        "src/choices.c"
+      ],
+      "src/options.o": [
+        "config.h",
+        "src/options.c"
+      ],
+      "src/tty_interface.o": [
+        "config.h",
+        "src/tty_interface.c"
+      ]
+    },
+    "findings": [
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/fzy.o",
+        "dependency": "src/tty_interface.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/bonus.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/match.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/choices.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "REDUNDANT",
+        "target": "src/choices.o",
+        "dependency": "config.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/options.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/choices.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/match.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/options.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty.h"
+      },
+      {
+        "type": "MISSING",
+        "target": "src/tty_interface.o",
+        "dependency": "src/tty_interface.h"
+      }
+    ],
+    "reused": [],
+    "refreshed": [
+      "src/fzy.o",
+      "src/match.o",
+      "src/tty.o",
+      "src/choices.o",
+      "src/options.o",
+      "src/tty_interface.o"
+    ],
+    "elapsed_s": 0.10131913982331753
+  }
+}
