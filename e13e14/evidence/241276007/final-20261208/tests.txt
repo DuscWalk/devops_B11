@@ -1,0 +1,23 @@
+test_manifest_path_escape_rejected (test_compose_handoff.ComposeHandoffTests.test_manifest_path_escape_rejected) ... ok
+test_missing_report_manifest_entry_rejected (test_compose_handoff.ComposeHandoffTests.test_missing_report_manifest_entry_rejected) ... ok
+test_real_compose_shape_retains_a_identity_and_original_hash (test_compose_handoff.ComposeHandoffTests.test_real_compose_shape_retains_a_identity_and_original_hash) ... ok
+test_rehashed_report_from_another_job_rejected (test_compose_handoff.ComposeHandoffTests.test_rehashed_report_from_another_job_rejected) ... ok
+test_stale_target_rejected_even_with_new_hashes (test_compose_handoff.ComposeHandoffTests.test_stale_target_rejected_even_with_new_hashes) ... ok
+test_tampered_transferred_report_rejected (test_compose_handoff.ComposeHandoffTests.test_tampered_transferred_report_rejected) ... ok
+test_wrapper_hash_must_match_actual_incremental_report (test_compose_handoff.ComposeHandoffTests.test_wrapper_hash_must_match_actual_incremental_report) ... ok
+test_changed_inner_artifact_is_rejected (test_handoff.HandoffTests.test_changed_inner_artifact_is_rejected) ... ok
+test_live_a_report_becomes_b_input_with_provenance (test_handoff.HandoffTests.test_live_a_report_becomes_b_input_with_provenance) ... ok
+test_other_target_is_rejected (test_handoff.HandoffTests.test_other_target_is_rejected) ... ok
+test_empty_second_scan_root_is_incomplete (test_regressions.RegressionTests.test_empty_second_scan_root_is_incomplete) ... ok
+test_fake_key_redacted (test_regressions.RegressionTests.test_fake_key_redacted) ... ok
+test_fixed_report_changed_bytes_rejected (test_regressions.RegressionTests.test_fixed_report_changed_bytes_rejected) ... ok
+test_jsmn_pointer_false_positive_keeps_new_secret_detection (test_regressions.RegressionTests.test_jsmn_pointer_false_positive_keeps_new_secret_detection) ... ok
+test_json_array_rejected_without_killing_http_service (test_regressions.RegressionTests.test_json_array_rejected_without_killing_http_service) ... {"role": "", "job_id": null, "trace_id": null, "status": "FAILED", "error_code": "INVALID_REQUEST", "elapsed_ms": 0}
+ok
+test_reviewed_expression_does_not_exempt_new_keys (test_regressions.RegressionTests.test_reviewed_expression_does_not_exempt_new_keys) ... ok
+test_tracked_unicode_filename_is_scanned (test_regressions.RegressionTests.test_tracked_unicode_filename_is_scanned) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.580s
+
+OK

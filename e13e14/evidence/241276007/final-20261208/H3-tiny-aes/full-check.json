@@ -1,0 +1,169 @@
+{
+  "name": "full-check",
+  "commit": "dc8099306d7023b7337328d718149973e7b17978",
+  "job_id": "job-35e2c81ddd7a450499b14ade5691bd38",
+  "trace_id": "trace-c610de5b5e92457d82a36cf26ca0e001",
+  "status": "SUCCEEDED",
+  "data": {
+    "base": {
+      "status": "SUCCEEDED",
+      "role": "buildchecker",
+      "job_id": "job-35e2c81ddd7a450499b14ade5691bd38",
+      "trace_id": "trace-c610de5b5e92457d82a36cf26ca0e001",
+      "commit": "dc8099306d7023b7337328d718149973e7b17978",
+      "result": {
+        "status": "SUCCEEDED",
+        "detector": "BUILDCHECKER_TEACHING",
+        "detector_version": "0.2.0-teaching",
+        "trace_id": "e6-9845cd557deb435a982d3d35247f867d",
+        "findings": [],
+        "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+        "build_command": [
+          "make",
+          "app"
+        ],
+        "clean_command": [
+          "make",
+          "clean"
+        ],
+        "input_sha256": {
+          ".gitignore": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+          "Dockerfile.broken": "5dde1c477099516a4fbc011084a27ff9dacd52338be8e15e1c139cb25fee3988",
+          "LICENSE.upstream": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+          "Makefile": "d7c92dd9b740d59ac27213b8b6baab44563112fa722f4f667500211a74ac1fc8",
+          "UPSTREAM.md": "775a3bacabd697eff104c95c45833f3dcebc9c5a77daf5fb9a329cc20217dc66",
+          "aes.h": "9f74a4de3bd11621ff6e8fb9b352b060f699e6c1c67f81a22d104aacad61a23b",
+          "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+          "extra.h": "b9421ebe36431c38dc5bd44e9df56524c82bfc73fad78060513ed0cdd155174c",
+          "helper.c": "1f25203daa7f99e28f6a90b36ab657ffc6ea2b1d8364c28865e5871ae48139d3",
+          "main.c": "4f8535dc013d26d7d3f90c2b340c9adcf7c179e3afcaf4b64d51a90d96f780c8",
+          "unused.h": "e2780d03dc96f11919fe5856b9e3026bd1e1e76ec1a9612f789c4dd204b09b06"
+        },
+        "clean_exit_code": 0,
+        "trace_command": [
+          "strace",
+          "-ff",
+          "-s",
+          "4096",
+          "-o",
+          "/course/work/final-20261208/H3-tiny-aes/baseline-full/trace/t",
+          "-e",
+          "trace=%file,%process",
+          "make",
+          "-p",
+          "app"
+        ],
+        "build_exit_code": 0,
+        "observed_targets": [
+          "app",
+          "helper.o",
+          "main.o"
+        ],
+        "artifacts": {
+          "actual_graph": "actual-graph.json",
+          "declared_graph": "declared-graph.json",
+          "processes": "processes.json",
+          "make_database": "make-db.txt",
+          "trace_directory": "trace"
+        },
+        "elapsed_ms": 530
+      },
+      "artifact": "/course/work/final-20261208/H3-tiny-aes/baseline-full/findings.json",
+      "graph_sha256": "37bf328df80519cd8a3975b93c6f9e0147b53e2c8ff98795e6ee7fb3f6c44822",
+      "sha256": "84da790068da7729940869be54842427a553c6656a3964512cdd9c25d35e8ba1"
+    },
+    "target": {
+      "status": "SUCCEEDED",
+      "role": "buildchecker",
+      "job_id": "job-35e2c81ddd7a450499b14ade5691bd38",
+      "trace_id": "trace-c610de5b5e92457d82a36cf26ca0e001",
+      "commit": "5640bb69a01e64559207e9f74d15a9ae71a4d0f3",
+      "result": {
+        "status": "SUCCEEDED",
+        "detector": "BUILDCHECKER_TEACHING",
+        "detector_version": "0.2.0-teaching",
+        "trace_id": "e6-1185ca5fde4b4c56b0f2c5ca32e963e0",
+        "findings": [
+          {
+            "type": "MISSING",
+            "target": "helper.o",
+            "dependency": "extra.h",
+            "evidence": [
+              {
+                "source": "system_call",
+                "trace_file": "t.475290",
+                "line": 538,
+                "pid": 475290,
+                "operation": "openat"
+              },
+              {
+                "source": "system_call",
+                "trace_file": "t.475291",
+                "line": 23,
+                "pid": 475291,
+                "operation": "openat"
+              }
+            ],
+            "declared_dependencies": [
+              "aes.h",
+              "helper.c"
+            ]
+          }
+        ],
+        "scope": "Single Make process; one final output per recipe job; successful read-open observations",
+        "build_command": [
+          "make",
+          "app"
+        ],
+        "clean_command": [
+          "make",
+          "clean"
+        ],
+        "input_sha256": {
+          ".gitignore": "d7bfd39146ded6c9700eb81300e82345464db46cda1e775b8a114a811311bafe",
+          "Dockerfile.broken": "5dde1c477099516a4fbc011084a27ff9dacd52338be8e15e1c139cb25fee3988",
+          "LICENSE.upstream": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c",
+          "Makefile": "d7c92dd9b740d59ac27213b8b6baab44563112fa722f4f667500211a74ac1fc8",
+          "UPSTREAM.md": "775a3bacabd697eff104c95c45833f3dcebc9c5a77daf5fb9a329cc20217dc66",
+          "aes.h": "9f74a4de3bd11621ff6e8fb9b352b060f699e6c1c67f81a22d104aacad61a23b",
+          "config.h": "ac32a92f4af359517c993d6e8583ea2d9b053c2ad171b4c602bc242894bd9696",
+          "extra.h": "b9421ebe36431c38dc5bd44e9df56524c82bfc73fad78060513ed0cdd155174c",
+          "helper.c": "004e3236eae18489e780a9fc70104267f9788dec22e01c562fe08da95dbc8f6f",
+          "main.c": "4f8535dc013d26d7d3f90c2b340c9adcf7c179e3afcaf4b64d51a90d96f780c8",
+          "unused.h": "e2780d03dc96f11919fe5856b9e3026bd1e1e76ec1a9612f789c4dd204b09b06"
+        },
+        "clean_exit_code": 0,
+        "trace_command": [
+          "strace",
+          "-ff",
+          "-s",
+          "4096",
+          "-o",
+          "/course/work/final-20261208/H3-tiny-aes/target-full/trace/t",
+          "-e",
+          "trace=%file,%process",
+          "make",
+          "-p",
+          "app"
+        ],
+        "build_exit_code": 0,
+        "observed_targets": [
+          "app",
+          "helper.o",
+          "main.o"
+        ],
+        "artifacts": {
+          "actual_graph": "actual-graph.json",
+          "declared_graph": "declared-graph.json",
+          "processes": "processes.json",
+          "make_database": "make-db.txt",
+          "trace_directory": "trace"
+        },
+        "elapsed_ms": 339
+      },
+      "artifact": "/course/work/final-20261208/H3-tiny-aes/target-full/findings.json",
+      "graph_sha256": "d0aaea849617655583771bb4eea40357f4ee8347e0f8d07ce8f027745b44b762",
+      "sha256": "e7fd4eeb19e577ac0c9f19fa162073460311d266ed419b8d270f4047a6da28a6"
+    }
+  }
+}

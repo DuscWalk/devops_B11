@@ -76,6 +76,18 @@ class RegressionTests(unittest.TestCase):
             with contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(scan_runtime_logs.main([str(path)]),1)
 
+    def test_jsmn_pointer_false_positive_keeps_new_secret_detection(self):
+        with tempfile.TemporaryDirectory() as d:
+            path=Path(d)/'jsmn.h'
+            path.write_text('token = jsmn_alloc_token(parser, tokens, num_tokens);\n'
+                            'token = &tokens[parser->toknext - 1];\n'
+                            'token = &tokens[token->parent];\n')
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(scan_runtime_logs.main([str(path)]),0)
+            with path.open('a') as stream:stream.write('\n'+'sk-'+('D6'*16))
+            with contextlib.redirect_stdout(io.StringIO()):
+                self.assertEqual(scan_runtime_logs.main([str(path)]),1)
+
     def test_fake_key_redacted(self):
         with tempfile.TemporaryDirectory() as d:
             path=Path(d)/'runtime.log';value='sk-'+('A9'*16);path.write_text(value)
